@@ -90,6 +90,18 @@ class KnowledgeClient:
     def import_package(self, path):
         return self.request("POST", "packages/import", {"path": path})
 
+    def activate_package(self, package_id, version):
+        return self.request("POST", f"packages/{quote(package_id, safe='')}/{quote(version, safe='')}/activate", {})
+
+    def update_packages(self, packages):
+        return self.request("POST", "packages/update", {"packages": packages})
+
+    def rollback_packages(self, generation):
+        return self.request("POST", "index/rollback", {"generation": generation})
+
+    def restore_bundled(self):
+        return self.request("POST", "index/restore-bundled", {})
+
     def publish_package(self, package_id, version, *, change_set_id, revision):
         return self.request("POST", f"packages/{quote(package_id, safe='')}/{quote(version, safe='')}/publish",
                             {"change_set_id": change_set_id, "revision": revision})

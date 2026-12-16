@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 
 from starlette.applications import Starlette
 from starlette.background import BackgroundTask
@@ -118,12 +119,18 @@ async def index(request):
     if operation == "audit":
         principal = manager(request)
         return response(await run_in_threadpool(runtime.audit_entries, principal))
-    principal = manager(request, change_active=operation == "rollback")
+    principal = manager(request, change_active=operation in {"rollback", "restore_bundled"})
     params = await body(request)
     if operation == "scan":
         callback = lambda: request.app.state.governance.scan(principal)
     elif operation == "rebuild":
         callback = request.app.state.governance.rebuild
+    elif operation == "restore_bundled":
+        if "*" not in principal.get("package_ids", ()):
+            raise EngineError("forbidden", "Factory restore requires access to all packages")
+        result = await run_in_threadpool(request.app.state.governance.restore_bundled)
+        await run_in_threadpool(runtime.audit, principal, operation, result)
+        return response(result)
     elif operation == "rollback":
         if "*" not in principal.get("package_ids", ()):
             raise EngineError("forbidden", "Rolling back an entire generation requires access to all packages")
@@ -197,6 +204,30 @@ def package_operation(operation):
         await run_in_threadpool(request.app.state.runtime.audit, principal, f"package_{operation}", audit)
         return response(result)
     return handle
+
+
+async def update_packages(request):
+    principal = manager(request, change_active=True)
+    params = await body(request)
+    updates = params.get("packages")
+    if not isinstance(updates, list) or not 1 <= len(updates) <= 128:
+        raise EngineError("invalid_request", "Provide a list of 1 to 128 staged package updates")
+    entries = []
+    for item in updates:
+        if not isinstance(item, dict) or not all(
+            isinstance(item.get(key), str) and 0 < len(item[key]) <= 180 for key in ("id", "version")
+        ):
+            raise EngineError("invalid_request", "Each update requires a package ID and version")
+        digest = item.get("digest")
+        if digest is not None and (not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest)):
+            raise EngineError("invalid_request", "Invalid package digest")
+        entries.append((staged_package(request, item.get("path")), item["id"], item["version"], digest))
+    governance = request.app.state.governance
+    result = await run_in_threadpool(governance.update_packages, entries, visible=visible(request))
+    await run_in_threadpool(request.app.state.runtime.audit, principal, "package_update", {
+        **result, "packages": [{"id": package_id, "version": version} for _, package_id, version, _ in entries],
+    })
+    return response(result)
 
 
 async def validate_draft(request):
@@ -304,9 +335,11 @@ def create_app(data_path, packages_path, principals_path, *, staging_path=None, 
         Route("/api/v1/index/jobs/{job_id}", index),
         Route("/api/v1/index/scan", _operation(index, "scan"), methods=["POST"]),
         Route("/api/v1/index/rebuild", _operation(index, "rebuild"), methods=["POST"]),
+        Route("/api/v1/index/restore-bundled", _operation(index, "restore_bundled"), methods=["POST"]),
         Route("/api/v1/index/rollback", _operation(index, "rollback"), methods=["POST"]),
         Route("/api/v1/packages", package_list),
         Route("/api/v1/packages/validate", package_operation("validate"), methods=["POST"]),
+        Route("/api/v1/packages/update", update_packages, methods=["POST"]),
         Route("/api/v1/packages/import", package_operation("import"), methods=["POST"]),
         Route("/api/v1/packages/{package_id}/{version}/activate", package_operation("activate"), methods=["POST"]),
         Route("/api/v1/packages/{package_id}/{version}/rollback", package_operation("rollback"), methods=["POST"]),

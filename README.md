@@ -60,7 +60,7 @@ flowchart TB
     F -.技术知识导出.-> K
 ```
 
-实线表示运行时调用，虚线表示维护者按需同步技术资料。只下载本仓即可检索四个内置知识包。三个项目分别发版，运行时按公开接口、能力及适用范围判断兼容性。
+实线表示运行时调用，虚线表示上游技术资料通过审核后纳入知识包。单独安装 Knowledge 即可检索四个内置知识包。三个项目分别发版，运行时按公开接口、能力及适用范围判断兼容性。
 
 ## Knowledge 内部架构
 
@@ -93,7 +93,18 @@ flowchart TB
 
 ## 快速开始
 
-在仓库根目录使用 Python 3.11 及以上版本。以下命令适用于 PowerShell，直接使用本地数据，不需要客户端、模型或另外两个仓库。
+正式发行使用 Python 3.11。推荐在独立 Python 环境安装。
+
+```powershell
+python -m pip install automation-knowledge-system
+automation-knowledge version
+```
+
+按[本地服务指南](docs/使用指南/本地服务.md)启动服务，再使用 CLI 检索资料。内容可[独立更新与回滚](docs/使用指南/知识包管理.md)。
+
+### 源码验证
+
+使用本地源码时，在仓库根目录执行下列命令。
 
 ```powershell
 python -m venv .venv

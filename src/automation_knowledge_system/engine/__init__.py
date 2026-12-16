@@ -79,16 +79,16 @@ class KnowledgeEngine:
                         raise EngineError("relation_unresolved", f"Missing knowledge relation in {unit['id']}",
                                           {"knowledge_id": unit["id"], "relation": field, "targets": sorted(missing)})
 
-    def _activate(self, packages, *, expected):
+    def _activate(self, packages, *, expected, force_new=False):
         with self.metrics.measure("index_build"):
             self._validate_generation(packages)
             try:
-                generation = self.index.activate(packages, expected=expected)
+                generation = self.index.activate(packages, expected=expected, force_new=force_new)
             except sqlite3.Error as exc:
                 raise EngineError("index_failed", "Could not build index generation") from exc
         return {"generation": generation}
 
-    def rebuild(self, roots=None, *, preserve_other=False):
+    def rebuild(self, roots=None, *, preserve_other=False, force_new=False):
         with self.index.connect() as db:
             active = self.index.active(db)
             previous = self.index.stored_packages(db, active) if preserve_other else []
@@ -99,6 +99,22 @@ class KnowledgeEngine:
         packages.extend(package for package in previous if package.manifest["package"]["id"] not in loaded_ids)
         if not packages:
             raise EngineError("empty_index", "No package manifests found")
+        return self._activate(packages, expected=active, force_new=force_new)
+
+    def update_packages(self, entries, *, visible):
+        with self.index.connect() as db:
+            active = self.index.active(db)
+            previous = self.index.stored_packages(db, active)
+        packages = []
+        for path, package_id, version, digest in entries:
+            package = self._load_visible(path, visible)
+            info = package.manifest["package"]
+            if ((info["id"], info["version"]) != (package_id, version)
+                    or (digest is not None and package.digest != digest)):
+                raise EngineError("invalid_asset", "Staged package does not match its declared identity")
+            packages.append(package)
+        replaced = {package.manifest["package"]["id"] for package in packages}
+        packages.extend(package for package in previous if package.manifest["package"]["id"] not in replaced)
         return self._activate(packages, expected=active)
 
     def activate_package(self, package_id, version):

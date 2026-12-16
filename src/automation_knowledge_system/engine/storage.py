@@ -154,13 +154,13 @@ class Index:
             for heading, first, last, text in sections
         ))
 
-    def activate(self, packages: list[Package], *, expected: int | None = None) -> int:
+    def activate(self, packages: list[Package], *, expected: int | None = None, force_new: bool = False) -> int:
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             current = self.active(db)
             if expected is not None and current != expected:
                 raise EngineError("generation_changed", "Active generation changed during package assembly")
-            if current and {p.digest for p in self.stored_packages(db, current)} == {p.digest for p in packages}:
+            if not force_new and current and {p.digest for p in self.stored_packages(db, current)} == {p.digest for p in packages}:
                 return current
             previous = {key: (indexed, digest) for key, indexed, digest in db.execute(
                 "SELECT id,indexed_generation,digest FROM unit_fts_refs WHERE generation=?", (current,)

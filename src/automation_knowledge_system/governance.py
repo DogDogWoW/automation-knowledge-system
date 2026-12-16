@@ -324,6 +324,11 @@ class GovernanceStore:
                 input=data, capture_output=True, timeout=20, env=env,
             )
         except (OSError, subprocess.TimeoutExpired) as exc:
+            if (
+                isinstance(exc, FileNotFoundError) and local and 128 in absent
+                and not any((path / ".git").exists() for path in (location, *location.parents))
+            ):
+                return None
             raise GovernanceError("git_unavailable", "Knowledge Git authority is unavailable", 503) from exc
         if proc.returncode:
             if proc.returncode in absent:
@@ -746,8 +751,23 @@ class GovernanceStore:
                                                        if principal is None or _package_access(principal, key))
             return result
 
+    def update_packages(self, entries, *, visible):
+        with self._db(write=True):
+            if self._git("rev-parse", "--show-toplevel", local=True, absent=(128,)) is not None:
+                raise GovernanceError("git_authority_required", "Use the Git governance workflow to publish packages", 409)
+            return self.engine.update_packages(entries, visible=visible)
+
+    def restore_bundled(self):
+        if self.engine.packages_path != BUNDLED:
+            raise GovernanceError("bundle_unavailable", "Factory restore requires the wheel's bundled packages", 409)
+        with self._db(write=True):
+            return self.engine.rebuild(force_new=True)
+
     def rebuild(self):
         with self._db(write=True) as db:
+            if self.engine.packages_path == BUNDLED:
+                generation = self.engine.status()["active_generation"]
+                return {"generation": generation} if generation else self.engine.rebuild()
             if self._git("rev-parse", "--show-toplevel", local=True, absent=(128,)) is None:
                 return self.engine.rebuild(preserve_other=True)
             tip, initialized = self._current()

@@ -1,0 +1,105 @@
+name: Knowledge content release
+on:
+  push:
+    tags:
+      - 'knowledge-*'
+permissions:
+  contents: read
+concurrency:
+  group: knowledge-content-release
+  cancel-in-progress: false
+jobs:
+  build:
+    permissions:
+      contents: read
+      attestations: read
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.11"
+      - name: Verify protected content tag
+        env:
+          PROTECTED: ${{ github.ref_protected }}
+        run: |
+          if ($env:GITHUB_REF_TYPE -ne 'tag' -or $env:PROTECTED -ne 'true') {
+            throw 'Content releases require a protected tag'
+          }
+      - name: Check source branch
+        run: |
+          git merge-base --is-ancestor HEAD origin/master
+          if ($LASTEXITCODE -ne 0) { throw 'The content tag must point to a commit on master' }
+      - name: Install and check
+        run: |
+          python -m pip install -c requirements.lock ".[test]"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./scripts/check-repository.ps1
+          ./scripts/check-architecture.ps1
+          python scripts/build_domains.py --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/check_imports.py
+      - name: Verify public sources
+        run: |
+          $driver = Join-Path $env:RUNNER_TEMP 'public-driver'
+          $framework = Join-Path $env:RUNNER_TEMP 'public-framework'
+          git clone --quiet https://github.com/DogDogWoW/game-client-driver.git $driver
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git clone --quiet https://github.com/DogDogWoW/game-automation-framework.git $framework
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/verify_sources.py --strict --driver $driver --framework $framework --knowledge .
+      - name: Build and validate archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $previous = python scripts/release_tags.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $out = Join-Path $env:RUNNER_TEMP 'content-release'
+          $argsList = @('--tagged', '--tag', $env:GITHUB_REF_NAME, '--out', $out)
+          if ($previous) {
+            $old = Join-Path $env:RUNNER_TEMP 'previous-content.json'
+            gh release download $previous --pattern content-manifest.json --output $old
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            gh attestation verify $old --repo $env:GITHUB_REPOSITORY --signer-workflow "$env:GITHUB_REPOSITORY/.github/workflows/content-release.yml" --source-ref "refs/tags/$previous"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $argsList += @('--previous', $old)
+          }
+          python scripts/content_release.py @argsList
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pytest -q tests/test_content_release.py tests/test_package_updates.py
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: knowledge-content
+          path: ${{ runner.temp }}/content-release/*
+          if-no-files-found: error
+  publish:
+    runs-on: ubuntu-24.04
+    needs: build
+    permissions:
+      contents: write
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: knowledge-content
+          path: content-release
+      - name: Verify artifact checksums
+        working-directory: content-release
+        run: sha256sum --check SHA256SUMS
+      - uses: actions/attest-build-provenance@96278af6caaf10aea03fd8d33a09a777ca52d62f # v3.2.0
+        with:
+          subject-path: 'content-release/*'
+      - name: Publish content
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for file in content-release/*; do
+            gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/content-release.yml" --source-ref "$GITHUB_REF"
+          done
+          gh release create "$GITHUB_REF_NAME" content-release/* --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes "知识内容索引及本批变更包。已有包继续使用索引中的原发行地址。" --latest=false

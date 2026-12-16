@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from importlib import metadata
 import json
 import os
 from pathlib import Path
@@ -11,6 +12,16 @@ from .sdk import KnowledgeAPIError, KnowledgeClient, is_loopback
 
 
 DEFAULT_URL = "http://127.0.0.1:8765"
+
+
+def version_info():
+    project = Path(__file__).resolve().parents[2] / "pyproject.toml"
+    if project.is_file() and project.parent.joinpath("src", __package__).resolve() == Path(__file__).resolve().parent:
+        import tomllib
+        version = tomllib.loads(project.read_text(encoding="utf-8"))["project"]["version"]
+    else:
+        version = metadata.version("automation-knowledge-system")
+    return {"version": version, "knowledge_api": "v1", "knowledge_schema": "1.0"}
 
 
 def cli():
@@ -26,6 +37,22 @@ def cli():
     serve.add_argument("--port", default=8765, type=int)
     serve.add_argument("--build-index", action="store_true")
     commands.add_parser("health")
+    commands.add_parser("version")
+    commands.add_parser("doctor")
+    package = commands.add_parser("package").add_subparsers(dest="package_command", required=True)
+    for name in ("validate", "import"):
+        package.add_parser(name).add_argument("staged_path")
+    activate = package.add_parser("activate")
+    activate.add_argument("package_id")
+    activate.add_argument("version")
+    package.add_parser("rollback").add_argument("generation", type=int)
+    package.add_parser("restore-bundled")
+    update = package.add_parser("update")
+    update.add_argument("--index", required=True)
+    update.add_argument("--staging", type=Path, required=True)
+    update.add_argument("--asset-dir", type=Path)
+    update.add_argument("--offline", action="store_true")
+    update.add_argument("package_ids", nargs="*")
     commands.add_parser("rebuild")
     commands.add_parser("packages")
     search = commands.add_parser("search")
@@ -71,16 +98,37 @@ def main(argv=None):
             if not is_loopback(args.host):
                 parser.error("serve accepts loopback hosts only")
             app = create_app(args.data_dir, args.packages, args.principals, staging_path=args.staging)
-            if args.build_index:
+            if args.build_index or args.packages.resolve() == BUNDLED:
                 try:
                     app.state.governance.rebuild()
                 except GovernanceError as exc:
                     parser.exit(1, f"{exc.code}: {exc}\n")
             uvicorn.run(app, host=args.host, port=args.port)
             return
+        if args.command == "version":
+            print(json.dumps(version_info(), indent=2))
+            return
         client = KnowledgeClient(args.url, os.environ.get("AUTOMATION_KNOWLEDGE_TOKEN", ""))
         if args.command == "health":
             result = client.request("GET", "system/health")
+        elif args.command == "doctor":
+            result = {**version_info(), "health": client.request("GET", "system/health")}
+        elif args.command == "package":
+            operation = args.package_command
+            if operation == "validate":
+                result = client.validate_package(args.staged_path)
+            elif operation == "import":
+                result = client.import_package(args.staged_path)
+            elif operation == "activate":
+                result = client.activate_package(args.package_id, args.version)
+            elif operation == "rollback":
+                result = client.rollback_packages(args.generation)
+            elif operation == "restore-bundled":
+                result = client.restore_bundled()
+            else:
+                from .package_distribution import update_from_index
+                result = update_from_index(client, args.index, args.staging, package_ids=args.package_ids,
+                                           asset_dir=args.asset_dir, offline=args.offline)
         elif args.command == "rebuild":
             result = client.request("POST", "index/rebuild", {})
         elif args.command == "packages":
