@@ -132,6 +132,17 @@ with TemporaryDirectory() as temp:
 
 预期命中 `dnf.s9a5.inventory`。继续参阅[本地服务](docs/使用指南/本地服务.md)、[Agent 接入](docs/使用指南/智能体接入.md)和[检查与诊断](docs/测试与诊断/定向验证.md)。
 
+## Agent Skill
+
+安装包内附[中文 Skill](skills/automation-knowledge-system/SKILL.md)，供 Agent 进行知识检索、来源核对和已审核知识包的管理。以下命令先显示内置路径，再导出到支持项目级技能的宿主目录。
+
+```powershell
+automation-knowledge skill
+automation-knowledge skill --output .agents/skills
+```
+
+可以把 `.agents/skills` 换成宿主使用的父目录。导出会创建 `automation-knowledge-system` 子目录，遇到同名但内容不同的文件时停止。安装 Python 包本身不会更改宿主配置。
+
 ## 多版本扩展与后续计划
 
 可以先整理某个版本的机制和回归方法，等客户端接口可用后再补充自动化验证。不同版本共用的知识显式列出适用范围，有差异的部分单独维护。欢迎按游戏、版本或工具链分别贡献。

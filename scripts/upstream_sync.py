@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 import argparse
-from hashlib import sha256
-import json
 from pathlib import Path
 import re
 import subprocess
@@ -43,10 +41,11 @@ def asset_info(component, tag):
     return data, asset, raw
 
 
-def attest(path, repo, tag):
+def attest(path, repo, tag, commit):
     subprocess.run(["gh", "attestation", "verify", str(path), "--repo", f"DogDogWoW/{repo}",
                     "--signer-workflow", f"DogDogWoW/{repo}/.github/workflows/release.yml",
-                    "--source-ref", f"refs/tags/{tag}"], check=True)
+                    "--source-ref", f"refs/tags/{tag}", "--source-digest", commit,
+                    "--deny-self-hosted-runners"], check=True)
 
 
 def checkout(repo, destination, tag, commit):
@@ -56,29 +55,6 @@ def checkout(repo, destination, tag, commit):
     if commit != pointed:
         raise ValueError(f"Public tag does not match release manifest: {repo} {tag}")
     subprocess.run([*git, "checkout", "--quiet", "--detach", commit], check=True)
-
-
-def refresh_domain_refs(repositories):
-    # Only move a domain citation when the cited file bytes are identical.
-    # Keep historical citations for changed content until an independent reviewer updates them.
-    path = ROOT / "docs/dnf/S9A5.json"
-    data = json.loads(path.read_bytes())
-    changed = False
-    for ref in data["sources"]:
-        if ref.get("repository") not in repositories or "commit" not in ref:
-            continue
-        git = ["git", "-C", str(repositories[ref["repository"]])]
-        commit = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
-        if commit == ref["commit"]:
-            continue
-        blob = subprocess.run([*git, "cat-file", "blob", f"{commit}:{ref['path']}"], capture_output=True)
-        if blob.returncode == 0 and sha256(blob.stdout).hexdigest() == ref["content_hash"]:
-            ref["commit"] = commit
-            changed = True
-        else:
-            print(f"Review the historical domain citation {ref['repository']}:{ref['path']}")
-    if changed:
-        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def sync(stage):
@@ -93,11 +69,11 @@ def sync(stage):
         repo = REPOSITORIES[component]
         manifest_file = stage / f"{component}-manifest.json"
         manifest_file.write_bytes(raw_manifest)
-        attest(manifest_file, repo, tag)
+        attest(manifest_file, repo, tag, data["commit"])
         binary = verified_data(asset, None)
         archive_file = stage / asset["name"]
         archive_file.write_bytes(binary)
-        attest(archive_file, repo, tag)
+        attest(archive_file, repo, tag, data["commit"])
         folder = stage / component
         unpack(binary, folder)
         bundle = SCHEMA.load(folder)
@@ -108,7 +84,7 @@ def sync(stage):
         exports[component] = folder
         repositories[repo] = stage / repo
         checkout(repo, repositories[repo], tag, data["commit"])
-    refresh_domain_refs(repositories)
+    # Technical releases must not advance reviewed game or projection revisions.
     argv = [sys.executable, str(ROOT / "scripts/build_domains.py"),
             "--driver-package", str(exports["driver"]), "--framework-package", str(exports["framework"])]
     subprocess.run([*argv, "--preview"], cwd=ROOT, check=True)

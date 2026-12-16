@@ -6,8 +6,9 @@ from importlib import metadata
 import json
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from . import BUNDLED
+from . import BUNDLED, RESOURCES
 from .sdk import KnowledgeAPIError, KnowledgeClient, is_loopback
 
 
@@ -38,6 +39,9 @@ def cli():
     serve.add_argument("--build-index", action="store_true")
     commands.add_parser("health")
     commands.add_parser("version")
+    skill = commands.add_parser("skill", help="查看或导出内置 Agent Skill")
+    skill.add_argument("--output", type=Path, help="导出到指定父目录")
+    skill.add_argument("--dry-run", action="store_true")
     commands.add_parser("doctor")
     package = commands.add_parser("package").add_subparsers(dest="package_command", required=True)
     for name in ("validate", "import"):
@@ -104,6 +108,23 @@ def main(argv=None):
                 except GovernanceError as exc:
                     parser.exit(1, f"{exc.code}: {exc}\n")
             uvicorn.run(app, host=args.host, port=args.port)
+            return
+        if args.command == "skill":
+            source = RESOURCES / "skills/automation-knowledge-system"
+            data = (source / "SKILL.md").read_bytes()
+            folder = source if args.output is None else args.output.absolute() / source.name
+            target = folder / "SKILL.md"
+            if folder.exists():
+                if not target.is_file() or target.read_bytes() != data:
+                    raise ValueError(f"目标已有不同内容，请另选输出目录 {folder}")
+            elif not args.dry_run:
+                folder.parent.mkdir(parents=True, exist_ok=True)
+                with TemporaryDirectory(dir=folder.parent) as tmp:
+                    staged = Path(tmp) / folder.name
+                    staged.mkdir()
+                    (staged / "SKILL.md").write_bytes(data)
+                    staged.rename(folder)
+            print(json.dumps({"path": str(folder), "files": ["SKILL.md"], "dry_run": args.dry_run}))
             return
         if args.command == "version":
             print(json.dumps(version_info(), indent=2))

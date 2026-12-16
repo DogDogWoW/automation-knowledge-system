@@ -25,6 +25,19 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "$kind install failed" }
         & $interpreter -m pip check
         if ($LASTEXITCODE -ne 0) { throw "$kind dependency check failed" }
+        $skills = Join-Path $work "$kind-skills"
+        & (Join-Path $venv 'Scripts/automation-knowledge.exe') skill --output $skills
+        if ($LASTEXITCODE -ne 0) { throw "$kind Skill export failed" }
+        & (Join-Path $venv 'Scripts/automation-knowledge.exe') skill --output $skills
+        if ($LASTEXITCODE -ne 0) { throw "$kind repeat Skill export failed" }
+        $expected = Join-Path $PSScriptRoot '../skills/automation-knowledge-system'
+        foreach ($file in Get-ChildItem -LiteralPath $expected -File -Recurse) {
+            $relative = [IO.Path]::GetRelativePath($expected, $file.FullName)
+            $copy = Join-Path $skills "automation-knowledge-system/$relative"
+            if ((Get-FileHash -LiteralPath $copy).Hash -ne (Get-FileHash -LiteralPath $file.FullName).Hash) {
+                throw "$kind Skill differs from source"
+            }
+        }
         Push-Location -LiteralPath (Join-Path $work ($kind+"-state"))
         & $interpreter -c 'from pathlib import Path; from automation_knowledge_system import BUNDLED; from automation_knowledge_system.engine import KnowledgeEngine; engine=KnowledgeEngine(Path.cwd() / "index.sqlite", BUNDLED); engine.rebuild(); assert {"driver.core", "framework.core", "game.dnf", "game.signal_garden"} <= {entry["id"] for entry in engine.list_packages()}'
         Pop-Location

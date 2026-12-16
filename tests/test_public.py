@@ -50,3 +50,19 @@ def test_empty_service_with_local_principal(tmp_path):
         items = envelope["result"]["items"]
         assert all(item["version"] and item["active"] is True for item in items)
         assert {"game.dnf", "game.signal_garden", "driver.core", "framework.core"} <= {p["id"] for p in items}
+
+
+def test_skill_export_without_service(tmp_path):
+    from automation_knowledge_system.cli import main
+
+    args = ["skill", "--output", str(tmp_path / "agent")]
+    target = tmp_path / "agent/automation-knowledge-system/SKILL.md"
+    main([*args, "--dry-run"])
+    assert not target.parent.exists()
+    main(args)
+    assert target.is_file()
+    target.write_text("custom", encoding="utf-8")
+    import pytest
+    with pytest.raises(SystemExit):
+        main(args)
+    assert target.read_text(encoding="utf-8") == "custom"

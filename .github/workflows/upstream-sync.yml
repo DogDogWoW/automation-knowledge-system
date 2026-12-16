@@ -44,10 +44,12 @@ jobs:
       - name: Prepare review diff
         id: diff
         run: |
-          $changes = git status --porcelain -- packages docs/dnf/S9A5.json
+          $unexpected = git status --porcelain -- packages/games docs/dnf knowledge ':(glob)packages/*/core/*/community/**'
+          if ($LASTEXITCODE -or $unexpected) { throw 'Technical sync changed game or community sources' }
+          $changes = git status --porcelain -- packages/driver packages/framework
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           if (!$changes) { return }
-          git add -- packages docs/dnf/S9A5.json
+          git add -- packages/driver packages/framework
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $diff = Join-Path $env:RUNNER_TEMP 'knowledge-sync.patch'
           git diff --cached --binary --output=$diff
@@ -76,8 +78,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git apply --check --index --include='packages/**' --include='docs/dnf/S9A5.json' "$RUNNER_TEMP/knowledge-sync.patch"
-          git apply --index --include='packages/**' --include='docs/dnf/S9A5.json' "$RUNNER_TEMP/knowledge-sync.patch"
+          git apply --check --index --exclude='packages/*/core/*/community/**' --include='packages/driver/**' --include='packages/framework/**' "$RUNNER_TEMP/knowledge-sync.patch"
+          git apply --index --exclude='packages/*/core/*/community/**' --include='packages/driver/**' --include='packages/framework/**' "$RUNNER_TEMP/knowledge-sync.patch"
           git -c user.name=deadbeef -c user.email=contributors@example.invalid commit -m '同步上游正式技术知识'
           patch_digest=$(sha256sum "$RUNNER_TEMP/knowledge-sync.patch" | cut -c1-16)
           branch="automation/technical-knowledge-$patch_digest"
