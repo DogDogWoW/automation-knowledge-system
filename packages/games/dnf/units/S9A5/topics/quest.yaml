@@ -1,0 +1,99 @@
+schema_version: '1.0'
+id: dnf.topic.s9a5.quest
+revision: 2
+type: guidance
+title: S9A5 任务验证
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+  client_builds:
+  - 50.7.14.0-x64
+summary: 按任务身份与阶段分别核对接取、达成、交付和奖励。 待核范围：断线后重入剧情并交付的奖励一致性未核
+content:
+  format: structured
+  data:
+    concept: 接取、进行、条件达成、交付和领取奖励需分阶段确认。
+    purpose: 推进剧情、开启后续内容或领取奖励
+    flow: 选定任务，检查前置，接取并推进目标，复查交付条件和奖励
+    precondition: 确认任务身份及可用操作
+    change: 任务标记与奖励按实际阶段变化
+    invariant: 同一任务阶段的奖励不能重复发放，消耗与发奖需有对应凭据
+    recovery: 剧情继续和下一任务接取需单独授权
+    boundary: 并行任务和重复领奖分开测，回执晚到先查阶段、完成记录与资产
+    related:
+    - npc
+    - dungeon
+    - inventory
+    version_rule: 按任务身份与阶段分别核对接取、达成、交付和奖励。
+    verification: 区分发送、服务端进度、奖励与存档。分别确认任务书选中项、接取发送、服务端进度、完成与领奖
+    history: 接取发送和按钮消失都不足以证明服务端已提交，剧情内需核对访问阶段
+    gap: 断线后重入剧情并交付的奖励一致性未核
+    sources:
+    - driver-contract
+    - framework-scenarios
+relations:
+  depends_on:
+  - dnf.profile.s9a5
+  - dnf.shared.quest
+  related_to:
+  - dnf.shared.npc
+  - dnf.shared.dungeon
+  - dnf.shared.inventory
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.topic.s9a5.quest
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/S9A5.json
+    content_hash: f2c44cdc6c2c5c182960e0cee9a889385eeb1016e0b793a9a05cbebd17a4adc0
+  - type: file
+    path: docs/dnf/topics.json
+    content_hash: 67a263bd9e9ca0ed9aa4c07b7751046efd98eb6cc32eb36076ec58d8187810f9
+  - type: file
+    path: src/automation_knowledge_system/client_builds.json
+    content_hash: 548d0cbf52d6c6367e428a0d32dd90ce5d0f3f6bd5801443fb4ff48be9a5ac22
+  - repository: game-client-driver
+    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    path: docs/版本适配/S9A5/读回约定.md
+    content_hash: 43542c66c16d387f64a2fcd2422a252f502c84179baadfc4f3c133ece9f4c9f8
+  - repository: game-automation-framework
+    commit: 6126fa993ae4011a8d244e83dd99529db6cd16c9
+    path: docs/版本适配/S9A5/接入指南.md
+    content_hash: e7da6af996fdc04d3919f79688d20115d242bda0d5b48ab0dd128c0b695cfa57
+aliases:
+- 任务领奖
+- 任务书
+business:
+  domain: quest
+  entities:
+  - 任务书
+  evidence:
+  - kind: gap
+    grade: documented
+    statement: 断线后重入剧情并交付的奖励一致性未核
+    source_id: topics
+    source_index: 1
+  - kind: implementation
+    grade: inspected
+    source_id: driver-contract
+    source_index: 3
+    statement: 雾神版本读回边界和接口契约
+  - kind: implementation
+    grade: inspected
+    source_id: framework-scenarios
+    source_index: 4
+    statement: 雾神版本业务入口及前置条件

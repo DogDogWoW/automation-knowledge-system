@@ -1,0 +1,45 @@
+schema_version: '1.0'
+id: dnf.s9a5.inventory
+revision: 2
+type: workflow
+title: 雾神版本 同帧背包、装备、个人金库和账号金库
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 个人金库与背包需要分别读取。
+content:
+  format: markdown
+  path: content/S9A5/inventory/warehouse.md
+relations:
+  depends_on:
+  - dnf.domain
+activation:
+  triggers:
+  - s9a5.inventory
+  default_projection: operational
+  projections:
+  - summary
+  - operational
+  - detailed
+  - source
+governance:
+  status: verified
+  confidence: supported
+  source_refs:
+  - type: package
+    path: content/S9A5/inventory/warehouse.md
+    content_hash: 2b466a08605e7410744985ecc856d0c0b7640dccb874aed11c61873178f35e21
+  - type: file
+    path: docs/dnf/workflows.json
+    content_hash: 277c599e023b4d1a76757fa50d2117950c208a8e9de0036e11ac941aece8b422
+aliases:
+- 雾神版本 背包
+- 雾神版本 仓库
+- 个人金库
+- 账号金库
+- s9a5.warehouse
+- s9a5.inventory

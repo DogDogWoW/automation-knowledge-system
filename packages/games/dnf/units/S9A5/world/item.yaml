@@ -1,0 +1,69 @@
+schema_version: '1.0'
+id: dnf.world.s9a5.item
+revision: 2
+type: guidance
+title: 玩家指引 · 记录室钥匙 / 记忆落痕 / 清晰的记忆落痕
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+  client_builds:
+  - 50.7.14.0-x64
+summary: 记录室钥匙 10354987 用于记录室。书库要记忆落痕 10357615，清晰的记忆落痕 10357616 为另一模板。不能直接合计库存。
+content:
+  format: structured
+  data:
+    summary: 记录室钥匙 10354987 用于记录室。书库要记忆落痕 10357615，清晰的记忆落痕 10357616 为另一模板。不能直接合计库存。
+    flow: 清晰的记忆落痕有 account 标签。雾核 10345004、浓缩雾核 10345005、无瑕的雾核 10345006 分列，带活动前缀的另查期限与模板。
+    gap: 配套资源字段和版本规则待按当前构建复核。变体能否转换、消耗顺序和角色间转移需另查。未命中精确模板时不把相似名称当作同一材料。
+    sources:
+    - asrahan
+relations:
+  depends_on:
+  - dnf.profile.s9a5
+  - dnf.shared.item
+  related_to: []
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.world.s9a5.item
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/world.json
+    content_hash: 3cbe9efc0e0efba7844dfa905d27af3781481fc0605d46272b5a1a44214978d6
+  - type: file
+    path: src/automation_knowledge_system/client_builds.json
+    content_hash: 548d0cbf52d6c6367e428a0d32dd90ce5d0f3f6bd5801443fb4ff48be9a5ac22
+aliases: &id001
+- 记录室钥匙
+- 记忆落痕
+- 清晰的记忆落痕
+- 雾核
+- 浓缩雾核
+- 无瑕的雾核
+business:
+  domain: item
+  entities: *id001
+  evidence:
+  - kind: expectation
+    grade: documented
+    statement: 记录室钥匙 10354987 用于记录室。书库要记忆落痕 10357615，清晰的记忆落痕 10357616 为另一模板。不能直接合计库存。
+    source_id: world
+    source_index: 0
+  - kind: gap
+    grade: documented
+    statement: 配套资源字段和版本规则待按当前构建复核。变体能否转换、消耗顺序和角色间转移需另查。未命中精确模板时不把相似名称当作同一材料。
+    source_id: world
+    source_index: 0

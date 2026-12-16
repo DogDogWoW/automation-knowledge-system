@@ -1,0 +1,44 @@
+schema_version: '1.0'
+id: dnf.shared.item
+revision: 2
+type: guidance
+title: 物品
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 模板决定物品种类，实例区分同模板个体，堆叠物还需数量。
+content:
+  format: structured
+  data:
+    concept: 模板决定物品种类，实例区分同模板个体，堆叠物还需数量。
+    precondition: 确认归属、品质、绑定、锁定及期限
+    change: 移动、合并或拆分改变位置与数量
+    verification: 按实例或同种有效堆叠核对总量
+    exception: 读取失败不等于空格，实例缺失不能推断唯一身份
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.inventory
+  - dnf.shared.equipment
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.item
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c

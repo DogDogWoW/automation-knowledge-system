@@ -1,0 +1,45 @@
+schema_version: '1.0'
+id: dnf.shared.shop
+revision: 2
+type: guidance
+title: 商店
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 商品关联货币、价格和适用的限购范围。
+content:
+  format: structured
+  data:
+    concept: 商品关联货币、价格和适用的限购范围。
+    precondition: 核对商店、商品、持有量、额度与容量
+    change: 购买和出售改变物品与余额
+    verification: 对照单价、数量、货币和剩余额度
+    exception: 折扣、刷新及限购周期按对应版本核实
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.npc
+  - dnf.shared.inventory
+  - dnf.shared.currency
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.shop
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c

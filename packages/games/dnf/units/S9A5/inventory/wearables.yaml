@@ -1,0 +1,46 @@
+schema_version: '1.0'
+id: dnf.s9a5.wear
+revision: 2
+type: workflow
+title: 雾神版本 普通装备、装扮、宠物、护石符文和玉石穿脱
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 护石符文、宠物装备与玉荣分别对应不同容器。
+content:
+  format: markdown
+  path: content/S9A5/inventory/wearables.md
+relations:
+  depends_on:
+  - dnf.domain
+activation:
+  triggers:
+  - s9a5.wear
+  default_projection: operational
+  projections:
+  - summary
+  - operational
+  - detailed
+  - source
+governance:
+  status: verified
+  confidence: supported
+  source_refs:
+  - type: package
+    path: content/S9A5/inventory/wearables.md
+    content_hash: b42c0516487e8354dd0795f44cc3c36c897157bdd6a97aac23438b7bea7b2429
+  - type: file
+    path: docs/dnf/workflows.json
+    content_hash: 277c599e023b4d1a76757fa50d2117950c208a8e9de0036e11ac941aece8b422
+aliases:
+- 雾神版本 装备穿脱
+- 护石符文
+- 宠物装备
+- 辟邪玉玉荣
+- 装扮穿脱
+- wear_inventory_item
+- s9a5.ensure_main

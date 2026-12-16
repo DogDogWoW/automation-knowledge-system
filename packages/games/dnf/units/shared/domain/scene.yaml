@@ -1,0 +1,45 @@
+schema_version: '1.0'
+id: dnf.shared.scene
+revision: 2
+type: guidance
+title: 场景
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 选角、城镇、选图、副本和结算各有独立的可操作条件。
+content:
+  format: structured
+  data:
+    concept: 选角、城镇、选图、副本和结算各有独立的可操作条件。
+    precondition: 角色匹配且场景已加载
+    change: 客户端与服务端确认场景转换
+    verification: 同时核对目标场景、角色和战局
+    exception: 加载中、对话遮挡或旧画面不能确认转换
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.character
+  - dnf.shared.npc
+  - dnf.shared.dungeon
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.scene
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c

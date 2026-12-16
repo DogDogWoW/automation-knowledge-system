@@ -1,0 +1,45 @@
+schema_version: '1.0'
+id: dnf.shared.npc
+revision: 2
+type: guidance
+title: NPC
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 对话、任务和商店入口可共享同一 NPC，也可能使用独立界面。
+content:
+  format: structured
+  data:
+    concept: 对话、任务和商店入口可共享同一 NPC，也可能使用独立界面。
+    precondition: 核对目标交互是否可用
+    change: 选择后进入目标窗口或任务状态
+    verification: 观察窗口身份及业务读回
+    exception: 接取任务不统一要求 NPC 在场，按版本核对入口
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.scene
+  - dnf.shared.quest
+  - dnf.shared.shop
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.npc
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c

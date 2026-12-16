@@ -1,0 +1,49 @@
+schema_version: '1.0'
+id: dnf.shared.dungeon
+revision: 3
+type: guidance
+title: 副本
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 一次战局包含入场、房间推进、战斗、掉落和结算，返城需独立确认。
+content:
+  format: structured
+  data:
+    concept: 一次战局包含入场、房间推进、战斗、掉落和结算，返城需独立确认。
+    precondition: 核对副本、战局、角色和路线
+    change: 记录实际房间顺序、切换和通关
+    verification: 分别断言奖励、返城、战局结束及重选后持久化
+    exception: 掉线、重复房间或输入成功不能替代终局证据
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.scene
+  - dnf.shared.skill
+  - dnf.shared.item
+  - dnf.shared.character
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.dungeon
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c
+aliases:
+- 地下城
+- 地下城通关

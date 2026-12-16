@@ -1,0 +1,19 @@
+schema_version: '1.0'
+package:
+  id: game.signal_garden
+  kind: game
+  name: Signal Garden 原创游戏规则
+  version: 1.0.1
+compatibility:
+  game_ids:
+  - signal_garden
+  game_versions:
+  - 1.0.0
+  driver_ids:
+  - signal_garden
+  backend_ids:
+  - loopback-tcp
+contents:
+- path: units/rules.lamps.yaml
+  knowledge_ids:
+  - signal_garden.rules.lamps

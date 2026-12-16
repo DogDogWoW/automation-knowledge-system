@@ -1,0 +1,72 @@
+schema_version: '1.0'
+id: dnf.world.s9a5.scene
+revision: 2
+type: guidance
+title: 玩家指引 · 神界 / 白海 / 晴烟
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+  client_builds:
+  - 50.7.14.0-x64
+summary: 国服 2024-12-04 是 110 级神界阶段。白海有晴烟、莉缇娅舞台。低等级主线与神界路线分开，不能从西海岸直接跳过任务前置。
+content:
+  format: structured
+  data:
+    summary: 国服 2024-12-04 是 110 级神界阶段。白海有晴烟、莉缇娅舞台。低等级主线与神界路线分开，不能从西海岸直接跳过任务前置。
+    flow: 从赛丽亚房间或城镇查目的地、解锁标志和所需任务。去根特先查港口可达项，不把天空之城的普通副本当成直达天界的传送点。想去晴烟先查本角色的 21185 与 21186 进度。
+    gap: 配套资源字段和版本规则待按当前构建复核。未核实本版完整交通边、实际 NPC 站位及传送费用。
+    sources:
+    - white
+    - guide
+    - gent
+relations:
+  depends_on:
+  - dnf.profile.s9a5
+  - dnf.shared.scene
+  related_to: []
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.world.s9a5.scene
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/world.json
+    content_hash: 3cbe9efc0e0efba7844dfa905d27af3781481fc0605d46272b5a1a44214978d6
+  - type: file
+    path: src/automation_knowledge_system/client_builds.json
+    content_hash: 548d0cbf52d6c6367e428a0d32dd90ce5d0f3f6bd5801443fb4ff48be9a5ac22
+aliases: &id001
+- 神界
+- 白海
+- 晴烟
+- 晴烟广场
+- 莉缇娅舞台
+- 天空之城
+- 根特
+business:
+  domain: scene
+  entities: *id001
+  evidence:
+  - kind: expectation
+    grade: documented
+    statement: 国服 2024-12-04 是 110 级神界阶段。白海有晴烟、莉缇娅舞台。低等级主线与神界路线分开，不能从西海岸直接跳过任务前置。
+    source_id: world
+    source_index: 0
+  - kind: gap
+    grade: documented
+    statement: 配套资源字段和版本规则待按当前构建复核。未核实本版完整交通边、实际 NPC 站位及传送费用。
+    source_id: world
+    source_index: 0

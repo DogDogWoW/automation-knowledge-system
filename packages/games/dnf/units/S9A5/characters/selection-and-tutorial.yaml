@@ -1,0 +1,45 @@
+schema_version: '1.0'
+id: dnf.s9a5.lifecycle
+revision: 2
+type: workflow
+title: 雾神版本 静默启动、创建弓箭手、选角与五房教程
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 读取名册后核对角色标识与槽位归属。
+content:
+  format: markdown
+  path: content/S9A5/characters/selection-and-tutorial.md
+relations:
+  depends_on:
+  - dnf.domain
+activation:
+  triggers:
+  - s9a5.lifecycle
+  default_projection: operational
+  projections:
+  - summary
+  - operational
+  - detailed
+  - source
+governance:
+  status: verified
+  confidence: supported
+  source_refs:
+  - type: package
+    path: content/S9A5/characters/selection-and-tutorial.md
+    content_hash: cee0583a0eb82c82858000cf0f2091469b43eb74687d04759ceaf3ab3a1056b3
+  - type: file
+    path: docs/dnf/workflows.json
+    content_hash: 277c599e023b4d1a76757fa50d2117950c208a8e9de0036e11ac941aece8b422
+aliases:
+- 雾神版本 创建角色
+- 雾神版本 静默启动
+- 新角色教程
+- s9a5.character_create
+- s9a5.enter_tutorial
+- 选角进城

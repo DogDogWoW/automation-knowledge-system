@@ -1,0 +1,46 @@
+schema_version: '1.0'
+id: dnf.s9a5.recovery
+revision: 2
+type: workflow
+title: 雾神版本 死亡倒计时、复活、结算返城与末房超时
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 清怪超时后先查询原操作与当前房间状态。
+content:
+  format: markdown
+  path: content/S9A5/dungeons/revival-and-settlement.md
+relations:
+  depends_on:
+  - dnf.domain
+activation:
+  triggers:
+  - s9a5.recovery
+  default_projection: operational
+  projections:
+  - summary
+  - operational
+  - detailed
+  - source
+governance:
+  status: verified
+  confidence: supported
+  source_refs:
+  - type: package
+    path: content/S9A5/dungeons/revival-and-settlement.md
+    content_hash: 0e2bcd82865aadd38bcebc2db2211e5db60f522353ef4baced7d2c0e8ffdea2e
+  - type: file
+    path: docs/dnf/workflows.json
+    content_hash: 277c599e023b4d1a76757fa50d2117950c208a8e9de0036e11ac941aece8b422
+aliases:
+- 雾神版本 复活
+- 死亡倒计时
+- 结算返城
+- 龙人之塔超时
+- 清怪超时
+- I84
+- s9a5.dungeon_result

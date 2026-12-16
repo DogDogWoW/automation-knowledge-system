@@ -1,0 +1,42 @@
+schema_version: '1.0'
+id: dnf.inventory.workflow
+revision: 3
+type: workflow
+title: 城镇背包开关与独立核验
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 两版共用开关背包的工作流，分别使用匹配 Driver 的独立查询确认结果。
+content:
+  format: markdown
+  path: content/shared/inventory/workflow.md
+relations:
+  depends_on:
+  - dnf.domain
+activation:
+  triggers:
+  - inventory.workflow
+  default_projection: operational
+  projections:
+  - summary
+  - operational
+  - detailed
+  - source
+governance:
+  status: verified
+  confidence: supported
+  source_refs:
+  - type: package
+    path: content/shared/inventory/workflow.md
+    content_hash: b82a68735dddd61217050649ee998ffde8ff82f9cdcabd4e270509a32c68b69c
+  - type: file
+    path: docs/dnf/workflows.json
+    content_hash: 277c599e023b4d1a76757fa50d2117950c208a8e9de0036e11ac941aece8b422
+aliases:
+- 背包开关
+- 开关背包后读回
+- 混版背包

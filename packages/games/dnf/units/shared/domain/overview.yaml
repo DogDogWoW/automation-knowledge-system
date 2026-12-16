@@ -1,0 +1,44 @@
+schema_version: '1.0'
+id: dnf.shared.overview
+revision: 2
+type: guidance
+title: 游戏基础
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 游戏服务端是横版动作角色扮演游戏。账号选择频道和角色，以城镇为据点进入地下城。
+content:
+  format: structured
+  data:
+    concept: 游戏服务端是横版动作角色扮演游戏。账号选择频道和角色，以城镇为据点进入地下城。
+    precondition: 确认地区、版本、构建和隔离实例
+    change: 选角后绑定角色与频道
+    verification: 用客户端场景和服务端角色身份交叉确认
+    exception: 换线或重连后重新确认归属
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.character
+  - dnf.shared.scene
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.overview
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c

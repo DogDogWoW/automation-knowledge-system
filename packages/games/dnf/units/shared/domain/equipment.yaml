@@ -1,0 +1,45 @@
+schema_version: '1.0'
+id: dnf.shared.equipment
+revision: 2
+type: guidance
+title: 装备
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 穿戴与卸下改变背包和穿戴栏，目标已满足时跳过写入。
+content:
+  format: structured
+  data:
+    concept: 穿戴与卸下改变背包和穿戴栏，目标已满足时跳过写入。
+    precondition: 核对职业、等级、部位、物品身份和可用目标格
+    change: 交换时原装备回到实际接收位置
+    verification: 核对两端实例和属性，重复请求应无新提交
+    exception: 同模板多件或读回缺失时保留未知
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.character
+  - dnf.shared.inventory
+  - dnf.shared.item
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.equipment
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c

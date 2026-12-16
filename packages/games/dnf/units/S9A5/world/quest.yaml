@@ -1,0 +1,76 @@
+schema_version: '1.0'
+id: dnf.world.s9a5.quest
+revision: 2
+type: guidance
+title: 玩家指引 · 救助 / 人偶玄关 / 关于转移
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+  client_builds:
+  - 50.7.14.0-x64
+summary: 按角色进度分段。天空之城主线先查 21094 关于转移，再查 3169 救助与 3170 帝国骑士——巴恩·巴休特。110 级前往晴烟与准备前往苏醒之森是不同阶段。
+content:
+  format: structured
+  data:
+    summary: 按角色进度分段。天空之城主线先查 21094 关于转移，再查 3169 救助与 3170 帝国骑士——巴恩·巴休特。110 级前往晴烟与准备前往苏醒之森是不同阶段。
+    flow: 救助 3169 最低 16 级，接取 2，目标人偶玄关 12，交付 1250。3170 再从 1250 到 358。晴烟前置顺序为 21185 千年之约、21186 前往晴烟、21191 开始调查晴烟、21192
+      雾神之都——晴烟。后期 22752 危机尚存是 22581 准备前往苏醒之森的前置。
+    gap: 配套资源字段和版本规则待按当前构建复核。官网入口文案中的觉醒之森与配套任务苏醒之森不能只按相似名称强行绑定。完成上一项不等于已经接取下一项。
+    sources:
+    - asrahan
+    - white
+relations:
+  depends_on:
+  - dnf.profile.s9a5
+  - dnf.shared.quest
+  related_to: []
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.world.s9a5.quest
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/world.json
+    content_hash: 3cbe9efc0e0efba7844dfa905d27af3781481fc0605d46272b5a1a44214978d6
+  - type: file
+    path: src/automation_knowledge_system/client_builds.json
+    content_hash: 548d0cbf52d6c6367e428a0d32dd90ce5d0f3f6bd5801443fb4ff48be9a5ac22
+aliases: &id001
+- 救助
+- 人偶玄关
+- 关于转移
+- 巴恩
+- '3169'
+- '3170'
+- 千年之约
+- 前往晴烟
+- 开始调查晴烟
+- 雾神之都
+- 准备前往苏醒之森
+business:
+  domain: quest
+  entities: *id001
+  evidence:
+  - kind: expectation
+    grade: documented
+    statement: 按角色进度分段。天空之城主线先查 21094 关于转移，再查 3169 救助与 3170 帝国骑士——巴恩·巴休特。110 级前往晴烟与准备前往苏醒之森是不同阶段。
+    source_id: world
+    source_index: 0
+  - kind: gap
+    grade: documented
+    statement: 配套资源字段和版本规则待按当前构建复核。官网入口文案中的觉醒之森与配套任务苏醒之森不能只按相似名称强行绑定。完成上一项不等于已经接取下一项。
+    source_id: world
+    source_index: 0

@@ -1,0 +1,101 @@
+schema_version: '1.0'
+id: dnf.topic.s9a5.dungeon
+revision: 2
+type: guidance
+title: S9A5 副本验证
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+  client_builds:
+  - 50.7.14.0-x64
+summary: 房间与副本实例共同限定事件归属，结算与返城分别读取。 待核范围：重选资产、苏醒之森周次数、雾神困难准入与攻坚奖励未核
+content:
+  format: structured
+  data:
+    concept: 一次战局包含入场、房间推进、战斗、掉落和结算，返城需独立确认。
+    purpose: 通过房间挑战并核实通关、奖励和返城
+    flow: 确认入口和可用资源，进入战局，逐房推进，读结算，返城后复核
+    precondition: 核对副本、战局、角色和路线
+    change: 记录实际房间顺序、切换和通关
+    invariant: 一场战局的房间和奖励不能串到另一场，奖励不能重复入账
+    recovery: 掉线、重复房间或输入成功不能替代终局证据
+    boundary: 主动退出、失败与正式通关分开记录，晚到结算先查询原战局
+    related:
+    - scene
+    - skill
+    - item
+    - character
+    version_rule: 房间与副本实例共同限定事件归属，结算与返城分别读取。
+    verification: 分别断言奖励、返城、战局结束及重选后持久化。按同一战局核对房间切换、结算面板和返城后场景
+    history: 缺少结算面板读回能力时保留未知，不能根据场景变化推断通关
+    gap: 重选资产、苏醒之森周次数、雾神困难准入与攻坚奖励未核
+    sources:
+    - driver-contract
+    - framework-scenarios
+relations:
+  depends_on:
+  - dnf.profile.s9a5
+  - dnf.shared.dungeon
+  related_to:
+  - dnf.shared.scene
+  - dnf.shared.skill
+  - dnf.shared.item
+  - dnf.shared.character
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.topic.s9a5.dungeon
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/S9A5.json
+    content_hash: f2c44cdc6c2c5c182960e0cee9a889385eeb1016e0b793a9a05cbebd17a4adc0
+  - type: file
+    path: docs/dnf/topics.json
+    content_hash: 67a263bd9e9ca0ed9aa4c07b7751046efd98eb6cc32eb36076ec58d8187810f9
+  - type: file
+    path: src/automation_knowledge_system/client_builds.json
+    content_hash: 548d0cbf52d6c6367e428a0d32dd90ce5d0f3f6bd5801443fb4ff48be9a5ac22
+  - repository: game-client-driver
+    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    path: docs/版本适配/S9A5/读回约定.md
+    content_hash: 43542c66c16d387f64a2fcd2422a252f502c84179baadfc4f3c133ece9f4c9f8
+  - repository: game-automation-framework
+    commit: 6126fa993ae4011a8d244e83dd99529db6cd16c9
+    path: docs/版本适配/S9A5/接入指南.md
+    content_hash: e7da6af996fdc04d3919f79688d20115d242bda0d5b48ab0dd128c0b695cfa57
+aliases:
+- 副本结算
+- 普通副本
+business:
+  domain: dungeon
+  entities:
+  - 普通副本
+  evidence:
+  - kind: gap
+    grade: documented
+    statement: 重选资产、苏醒之森周次数、雾神困难准入与攻坚奖励未核
+    source_id: topics
+    source_index: 1
+  - kind: implementation
+    grade: inspected
+    source_id: driver-contract
+    source_index: 3
+    statement: 雾神版本读回边界和接口契约
+  - kind: implementation
+    grade: inspected
+    source_id: framework-scenarios
+    source_index: 4
+    statement: 雾神版本业务入口及前置条件

@@ -1,0 +1,99 @@
+schema_version: '1.0'
+id: dnf.topic.s9a5.equipment
+revision: 2
+type: guidance
+title: S9A5 装备验证
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+  client_builds:
+  - 50.7.14.0-x64
+summary: 普通穿戴同时核对穿戴栏和背包两端。护石、符文、宠物装备的条件单独判断。 待核范围：护石、符文和宠物装备的独立限制及持久化未核
+content:
+  format: structured
+  data:
+    concept: 穿戴与卸下改变背包和穿戴栏，目标已满足时跳过写入。
+    purpose: 切换角色实际穿戴，确认属性与物品去向
+    flow: 读取装备位与背包配对，检查目标是否已满足，执行一次后复读
+    precondition: 核对职业、等级、部位、物品身份和可用目标格
+    change: 交换时原装备回到实际接收位置
+    invariant: 原物与新物各有唯一归属，换装不能复制或丢失实例
+    recovery: 同模板多件或读回缺失时保留未知
+    boundary: 卸下遇到满包先检查落点，重复已满足目标不写入
+    related:
+    - character
+    - inventory
+    - item
+    version_rule: 普通穿戴同时核对穿戴栏和背包两端。护石、符文、宠物装备的条件单独判断。
+    verification: 核对两端实例和属性，重复请求应无新提交。对同一角色执行穿戴、重复和卸下的三次成对核对
+    history: 按实例比较源格和目标格，重复请求先判断是否已完成，动作次数不能代替结果核对
+    gap: 护石、符文和宠物装备的独立限制及持久化未核
+    sources:
+    - driver-contract
+    - framework-scenarios
+relations:
+  depends_on:
+  - dnf.profile.s9a5
+  - dnf.shared.equipment
+  related_to:
+  - dnf.shared.character
+  - dnf.shared.inventory
+  - dnf.shared.item
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.topic.s9a5.equipment
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/S9A5.json
+    content_hash: f2c44cdc6c2c5c182960e0cee9a889385eeb1016e0b793a9a05cbebd17a4adc0
+  - type: file
+    path: docs/dnf/topics.json
+    content_hash: 67a263bd9e9ca0ed9aa4c07b7751046efd98eb6cc32eb36076ec58d8187810f9
+  - type: file
+    path: src/automation_knowledge_system/client_builds.json
+    content_hash: 548d0cbf52d6c6367e428a0d32dd90ce5d0f3f6bd5801443fb4ff48be9a5ac22
+  - repository: game-client-driver
+    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    path: docs/版本适配/S9A5/读回约定.md
+    content_hash: 43542c66c16d387f64a2fcd2422a252f502c84179baadfc4f3c133ece9f4c9f8
+  - repository: game-automation-framework
+    commit: 6126fa993ae4011a8d244e83dd99529db6cd16c9
+    path: docs/版本适配/S9A5/接入指南.md
+    content_hash: e7da6af996fdc04d3919f79688d20115d242bda0d5b48ab0dd128c0b695cfa57
+aliases:
+- 穿戴与卸下
+- 主手
+business:
+  domain: equipment
+  entities:
+  - 主手
+  evidence:
+  - kind: gap
+    grade: documented
+    statement: 护石、符文和宠物装备的独立限制及持久化未核
+    source_id: topics
+    source_index: 1
+  - kind: implementation
+    grade: inspected
+    source_id: driver-contract
+    source_index: 3
+    statement: 雾神版本读回边界和接口契约
+  - kind: implementation
+    grade: inspected
+    source_id: framework-scenarios
+    source_index: 4
+    statement: 雾神版本业务入口及前置条件

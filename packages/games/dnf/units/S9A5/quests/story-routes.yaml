@@ -1,0 +1,46 @@
+schema_version: '1.0'
+id: dnf.s9a5.story
+revision: 2
+type: workflow
+title: 雾神版本 教程与主线演出、剧情首领和房间路线
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 剧情首领和演出依赖当前场景。
+content:
+  format: markdown
+  path: content/S9A5/quests/story-routes.md
+relations:
+  depends_on:
+  - dnf.domain
+activation:
+  triggers:
+  - s9a5.story
+  default_projection: operational
+  projections:
+  - summary
+  - operational
+  - detailed
+  - source
+governance:
+  status: verified
+  confidence: supported
+  source_refs:
+  - type: package
+    path: content/S9A5/quests/story-routes.md
+    content_hash: 3fcc9a5675e54bba9803fda56316023bc51d2afb851ebdf94d0b12193e474f13
+  - type: file
+    path: docs/dnf/workflows.json
+    content_hash: 277c599e023b4d1a76757fa50d2117950c208a8e9de0036e11ac941aece8b422
+aliases:
+- 雾神版本 剧情对话
+- 教程对话
+- 主线剧情副本
+- 黑暗雷鸣废墟
+- 剧情首领
+- 人偶玄关
+- s9a5.cinematic

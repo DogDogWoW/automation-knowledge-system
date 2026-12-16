@@ -1,0 +1,97 @@
+schema_version: '1.0'
+id: dnf.topic.s9a5.item
+revision: 2
+type: guidance
+title: S9A5 物品验证
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+  client_builds:
+  - 50.7.14.0-x64
+summary: 同模板物品可以对应多个实例，比较模板、槽位、绑定、锁定与耐久。 待核范围：旧装备迁移后的属性展示与材料用途未核
+content:
+  format: structured
+  data:
+    concept: 模板决定物品种类，实例区分同模板个体，堆叠物还需数量。
+    purpose: 追踪交易、使用或保管的是哪一件物品
+    flow: 选择容器和物品，记录实例与堆叠，操作后读回两端
+    precondition: 确认归属、品质、绑定、锁定及期限
+    change: 移动、合并或拆分改变位置与数量
+    invariant: 没有消耗或产出时同类总量守恒，单件不能同时落在两格
+    recovery: 读取失败不等于空格，实例缺失不能推断唯一身份
+    boundary: 同模板不同期限或绑定不能先合算，再次提交前查原结果
+    related:
+    - inventory
+    - equipment
+    version_rule: 同模板物品可以对应多个实例，比较模板、槽位、绑定、锁定与耐久。
+    verification: 按实例或同种有效堆叠核对总量。比较实例、耐久、锁、绑定与词条，分别取移动前后快照
+    history: 旧的成长字段仅供迁移辨识，不据此激活已废弃的工坊流程
+    gap: 旧装备迁移后的属性展示与材料用途未核
+    sources:
+    - driver-contract
+    - framework-scenarios
+relations:
+  depends_on:
+  - dnf.profile.s9a5
+  - dnf.shared.item
+  related_to:
+  - dnf.shared.inventory
+  - dnf.shared.equipment
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.topic.s9a5.item
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/S9A5.json
+    content_hash: f2c44cdc6c2c5c182960e0cee9a889385eeb1016e0b793a9a05cbebd17a4adc0
+  - type: file
+    path: docs/dnf/topics.json
+    content_hash: 67a263bd9e9ca0ed9aa4c07b7751046efd98eb6cc32eb36076ec58d8187810f9
+  - type: file
+    path: src/automation_knowledge_system/client_builds.json
+    content_hash: 548d0cbf52d6c6367e428a0d32dd90ce5d0f3f6bd5801443fb4ff48be9a5ac22
+  - repository: game-client-driver
+    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    path: docs/版本适配/S9A5/读回约定.md
+    content_hash: 43542c66c16d387f64a2fcd2422a252f502c84179baadfc4f3c133ece9f4c9f8
+  - repository: game-automation-framework
+    commit: 6126fa993ae4011a8d244e83dd99529db6cd16c9
+    path: docs/版本适配/S9A5/接入指南.md
+    content_hash: e7da6af996fdc04d3919f79688d20115d242bda0d5b48ab0dd128c0b695cfa57
+aliases:
+- 同模板物品
+- 装备实例
+business:
+  domain: item
+  entities:
+  - 装备实例
+  evidence:
+  - kind: gap
+    grade: documented
+    statement: 旧装备迁移后的属性展示与材料用途未核
+    source_id: topics
+    source_index: 1
+  - kind: implementation
+    grade: inspected
+    source_id: driver-contract
+    source_index: 3
+    statement: 雾神版本读回边界和接口契约
+  - kind: implementation
+    grade: inspected
+    source_id: framework-scenarios
+    source_index: 4
+    statement: 雾神版本业务入口及前置条件

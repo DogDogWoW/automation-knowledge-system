@@ -1,0 +1,21 @@
+schema_version: '1.0'
+package:
+  id: framework.core
+  name: 游戏自动化框架技术知识
+  kind: framework
+  version: 0.1.1
+contents:
+- path: units/observation-authority.yaml
+  knowledge_ids:
+  - framework.planner.observation_authority
+- path: units/runtime-lifecycle.yaml
+  knowledge_ids:
+  - framework.runtime.lifecycle
+- path: units/skill-knowledge.yaml
+  knowledge_ids:
+  - framework.skill.knowledge_dependencies
+dependencies:
+  packages: []
+source:
+  repository: game-automation-framework
+  commit: 6126fa993ae4011a8d244e83dd99529db6cd16c9

@@ -1,0 +1,48 @@
+schema_version: '1.0'
+id: dnf.s9a5.workshop
+revision: 3
+type: workflow
+title: 雾神版本 装备成长、升神、贴膜与拆膜历史记录
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 历史装备成长条目已停用。
+content:
+  format: markdown
+  path: content/S9A5/inventory/equipment-growth.md
+relations:
+  depends_on:
+  - dnf.domain
+activation:
+  triggers:
+  - s9a5.workshop
+  default_projection: summary
+  projections:
+  - summary
+  - operational
+  - detailed
+  - source
+governance:
+  status: deprecated
+  confidence: supported
+  source_refs:
+  - type: package
+    path: content/S9A5/inventory/equipment-growth.md
+    content_hash: e7592f0634c1b4f6983abd15a7780124950d2ad0621c980c6353d6b323b24483
+  - type: file
+    path: docs/dnf/workflows.json
+    content_hash: 277c599e023b4d1a76757fa50d2117950c208a8e9de0036e11ac941aece8b422
+aliases:
+- 雾神版本 装备成长
+- 升神
+- 融合石
+- 贴膜拆膜
+- 成长暴击
+- C2173
+- C2135
+- C1739
+- C1740

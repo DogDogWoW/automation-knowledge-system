@@ -1,0 +1,43 @@
+schema_version: '1.0'
+id: signal_garden.rules.lamps
+revision: 2
+type: rule
+title: 信号花园的三盏灯
+scope:
+  domains:
+  - game
+  game_ids:
+  - signal_garden
+  game_versions:
+  - 1.0.0
+  driver_ids:
+  - signal_garden
+  backend_ids:
+  - loopback-tcp
+summary: 琥珀、蓝、绿三盏信号灯同时点亮才完成关卡，熄灭任意一盏即退出完成状态。
+content:
+  format: markdown
+  path: content/rules.lamps.md
+relations:
+  depends_on: []
+activation:
+  default_projection: operational
+  projections:
+  - summary
+  - operational
+  - detailed
+  - source
+governance:
+  status: verified
+  confidence: supported
+  source_refs:
+  - type: package
+    path: content/rules.lamps.md
+    content_hash: 45d945ecdee70340fe885a3f93c364022ca540e520ed4e140ed9adfb54fb7c16
+  - type: file
+    path: docs/dnf/workflows.json
+    content_hash: 277c599e023b4d1a76757fa50d2117950c208a8e9de0036e11ac941aece8b422
+aliases:
+- 三盏信号灯
+- 信号花园怎么过关
+- Signal Garden

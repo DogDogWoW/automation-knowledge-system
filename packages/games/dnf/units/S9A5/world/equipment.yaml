@@ -1,0 +1,71 @@
+schema_version: '1.0'
+id: dnf.world.s9a5.equipment
+revision: 2
+type: guidance
+title: 玩家指引 · 装备成长 / 喂养 / 词条成长
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+  client_builds:
+  - 50.7.14.0-x64
+summary: 本版金秋更新已删除装备喂养。角色背包仍有旧材料、旧任务或历史工坊回执时，不据此推荐喂养。换装先查部位、角色限制和装备实例。
+content:
+  format: structured
+  data:
+    summary: 本版金秋更新已删除装备喂养。角色背包仍有旧材料、旧任务或历史工坊回执时，不据此推荐喂养。换装先查部位、角色限制和装备实例。
+    flow: 切换装备、强化和增幅分别核对目标与资源。换装要比对原物和新物去向，重复请求先确认是否已达成。遇到同名同模板多件，按实例而非显示名选。
+    gap: 配套资源字段和版本规则待按当前构建复核。缺少物品实例或独立状态时暂停。不要沿用旧版成长规则。
+    sources:
+    - forest
+    - feeding
+relations:
+  depends_on:
+  - dnf.profile.s9a5
+  - dnf.shared.equipment
+  related_to: []
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.world.s9a5.equipment
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/world.json
+    content_hash: 3cbe9efc0e0efba7844dfa905d27af3781481fc0605d46272b5a1a44214978d6
+  - type: file
+    path: src/automation_knowledge_system/client_builds.json
+    content_hash: 548d0cbf52d6c6367e428a0d32dd90ce5d0f3f6bd5801443fb4ff48be9a5ac22
+aliases: &id001
+- 装备成长
+- 喂养
+- 词条成长
+- 强化
+- 增幅
+- 换装
+- 诺顿
+business:
+  domain: equipment
+  entities: *id001
+  evidence:
+  - kind: expectation
+    grade: documented
+    statement: 本版金秋更新已删除装备喂养。角色背包仍有旧材料、旧任务或历史工坊回执时，不据此推荐喂养。换装先查部位、角色限制和装备实例。
+    source_id: world
+    source_index: 0
+  - kind: gap
+    grade: documented
+    statement: 配套资源字段和版本规则待按当前构建复核。缺少物品实例或独立状态时暂停。不要沿用旧版成长规则。
+    source_id: world
+    source_index: 0

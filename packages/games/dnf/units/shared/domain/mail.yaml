@@ -1,0 +1,45 @@
+schema_version: '1.0'
+id: dnf.shared.mail
+revision: 2
+type: guidance
+title: 邮箱
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 邮件与附件有独立状态，已读不代表已领取。
+content:
+  format: structured
+  data:
+    concept: 邮件与附件有独立状态，已读不代表已领取。
+    precondition: 核对收件人、期限、背包容量、堆叠余量和金币上限
+    change: 领取后附件状态及目标资产同步改变
+    verification: 核对附件、物品数量、金币差额与重新登录后的存档
+    exception: 部分领取或结果未确认时先复查邮件和资产，禁止盲目重领
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.inventory
+  - dnf.shared.currency
+  - dnf.shared.item
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.mail
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c

@@ -1,0 +1,45 @@
+schema_version: '1.0'
+id: dnf.shared.social
+revision: 2
+type: guidance
+title: 社交
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 好友、公会、组队与交易涉及多方身份和可见范围。
+content:
+  format: structured
+  data:
+    concept: 好友、公会、组队与交易涉及多方身份和可见范围。
+    precondition: 确认双方身份、权限与当前状态
+    change: 关系、成员、队伍或交易资产发生变化
+    verification: 分主体核对结果和持久性
+    exception: 离线、拒绝或取消时不得以单方提示判定全局成功
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.character
+  - dnf.shared.item
+  - dnf.shared.currency
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.social
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c

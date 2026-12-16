@@ -1,0 +1,45 @@
+schema_version: '1.0'
+id: dnf.shared.workshop
+revision: 2
+type: guidance
+title: 装备工坊
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 强化、增幅、锻造、继承、成长与融合属于不同操作，各自按版本确认是否开放。
+content:
+  format: structured
+  data:
+    concept: 强化、增幅、锻造、继承、成长与融合属于不同操作，各自按版本确认是否开放。
+    precondition: 核对时期、入口、目标实例与材料
+    change: 属性或实例关系变化并可能消耗材料
+    verification: 核对目标、材料、费用和持久化结果
+    exception: 旧面板、旧记录或代码残留不能证明现行开放
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.equipment
+  - dnf.shared.currency
+  - dnf.shared.item
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.workshop
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c

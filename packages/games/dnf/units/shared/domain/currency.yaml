@@ -1,0 +1,45 @@
+schema_version: '1.0'
+id: dnf.shared.currency
+revision: 2
+type: guidance
+title: 货币
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 金币及其他货币按类型、归属和余额分别记账。
+content:
+  format: structured
+  data:
+    concept: 金币及其他货币按类型、归属和余额分别记账。
+    precondition: 确认收付主体、费用和余额
+    change: 获得与消耗产生净变动
+    verification: 按币种核对前后余额、费用及存档
+    exception: 余额上限、手续费或并发收入影响差额
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.shop
+  - dnf.shared.mail
+  - dnf.shared.warehouse
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.currency
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c

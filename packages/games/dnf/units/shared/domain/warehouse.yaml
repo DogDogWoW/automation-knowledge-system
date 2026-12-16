@@ -1,0 +1,45 @@
+schema_version: '1.0'
+id: dnf.shared.warehouse
+revision: 2
+type: guidance
+title: 仓库
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 个人仓库与账号仓库按不同主体存放物品，开放范围逐版核对。
+content:
+  format: structured
+  data:
+    concept: 个人仓库与账号仓库按不同主体存放物品，开放范围逐版核对。
+    precondition: 确认仓库类型、绑定限制与目标容量
+    change: 存取改变仓库和背包
+    verification: 核对两端身份、数量、归属，重进后复查
+    exception: 跨角色可见性不能从同角色读回推断
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.item
+  - dnf.shared.inventory
+  - dnf.shared.currency
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.warehouse
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c

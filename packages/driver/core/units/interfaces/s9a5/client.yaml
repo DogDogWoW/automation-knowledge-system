@@ -1,0 +1,89 @@
+schema_version: '1.0'
+id: driver.interfaces.s9a5.client
+revision: 8
+type: api
+title: 雾神版本接口目录
+summary: 雾神版本接口目录。以实例握手为准。
+aliases:
+- 雾神版本 Driver 接口
+- s9a5.action_binding
+- s9a5.character_create
+- s9a5.character_roster
+- s9a5.clear_room
+- s9a5.click_quest_book
+- s9a5.click_quest_dialogue
+- s9a5.damage_monsters
+- s9a5.dungeon_catalogue
+- s9a5.dungeon_ground_items
+- s9a5.dungeon_result
+- s9a5.move_room
+- s9a5.npc_menu
+- s9a5.open_npc_menu
+- s9a5.ordinary_vigilante
+- s9a5.quest_book
+- s9a5.quest_dialogue
+- s9a5.room
+- s9a5.room_operation
+- s9a5.select_npc_menu_action
+- s9a5.skill_bar
+- s9a5.skill_bar_drag
+- s9a5.skill_bar_layout
+- s9a5.skill_panel_draft
+- s9a5.skill_panel_learn
+- s9a5.skill_panel_scroll
+- s9a5.skill_panel_select
+- s9a5.town_npcs
+- s9a5.town_travel
+- s9a5.town_walk
+- s9a5.training_109
+- s9a5.training_113
+- s9a5.training_115
+- s9a5.training_critical
+- s9a5.training_hp
+- s9a5.training_icons
+- s9a5.training_monster
+- s9a5.training_objects
+- s9a5.training_panel
+- s9a5.training_tp
+- s9a5.warehouse
+- s9a5.wear_equipment
+- s9a5.wearable_inventory
+scope:
+  domains:
+  - driver
+  protocol_versions:
+  - '>=1.2.0 <1.3.0'
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+content:
+  format: markdown
+  path: content/interfaces/s9a5/client.md
+activation:
+  triggers: []
+  default_projection: operational
+  projections:
+  - summary
+  - operational
+  - detailed
+  - source
+governance:
+  status: verified
+  confidence: supported
+  source_refs:
+  - repository: game-client-driver
+    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    path: docs/版本适配/S9A5/接口清单.md
+    content_hash: 374f9af71d927f526cd093e6c95983974dc8c649b23603b97a8f31c63805313a
+    type: documentation
+  - repository: game-client-driver
+    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    path: crates/driver-s9a5/src/lib.rs
+    content_hash: 707c8c305eb593ad3e81c8457cfcb202d676b5671f9e4c4c70a416257ffd2044
+    type: source
+  - repository: game-client-driver
+    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    path: docs/版本适配/S9A5/读回约定.md
+    content_hash: 43542c66c16d387f64a2fcd2422a252f502c84179baadfc4f3c133ece9f4c9f8
+    type: documentation

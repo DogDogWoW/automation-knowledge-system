@@ -1,0 +1,44 @@
+schema_version: '1.0'
+id: dnf.shared.skill
+revision: 2
+type: guidance
+title: 技能
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 学习、快捷栏配置和释放是不同操作。
+content:
+  format: structured
+  data:
+    concept: 学习、快捷栏配置和释放是不同操作。
+    precondition: 确认职业、技能状态、资源与冷却
+    change: 配置改变栏位，释放可能改变冷却和资源
+    verification: 分别读取栏位映射与实际施放结果
+    exception: 输入回执不能证明技能生效
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.character
+  - dnf.shared.dungeon
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.skill
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c

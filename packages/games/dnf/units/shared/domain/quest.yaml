@@ -1,0 +1,45 @@
+schema_version: '1.0'
+id: dnf.shared.quest
+revision: 2
+type: guidance
+title: 任务
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 接取、进行、条件达成、交付和领取奖励需分阶段确认。
+content:
+  format: structured
+  data:
+    concept: 接取、进行、条件达成、交付和领取奖励需分阶段确认。
+    precondition: 确认任务身份及可用操作
+    change: 任务标记与奖励按实际阶段变化
+    verification: 区分发送、服务端进度、奖励与存档
+    exception: 剧情继续和下一任务接取需单独授权
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.npc
+  - dnf.shared.dungeon
+  - dnf.shared.inventory
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.quest
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c

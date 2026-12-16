@@ -1,0 +1,72 @@
+schema_version: '1.0'
+id: dnf.world.s9a5.dungeon
+revision: 2
+type: guidance
+title: 玩家指引 · 缥缈殿 / 缥渺殿 / 记录室
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+  client_builds:
+  - 50.7.14.0-x64
+summary: 记录室与书库均为 110 级，国服版本页列名望 51693。记录室单人、1 把记录室钥匙、30 疲劳、每角色每周 7 次。书库 1–4 人、每人 23 个记忆落痕、8 疲劳，不限日周入场次数。
+content:
+  format: structured
+  data:
+    summary: 记录室与书库均为 110 级，国服版本页列名望 51693。记录室单人、1 把记录室钥匙、30 疲劳、每角色每周 7 次。书库 1–4 人、每人 23 个记忆落痕、8 疲劳，不限日周入场次数。
+    flow: 配套名写作缥渺殿。记录室 100003899，书库 100004006，书库深处 100004455。书库最低入场疲劳字段 1，开始消耗字段 8。逐人核材料，分开检查扣费、次数与重登保存。苏醒之森 100003876
+      是另一个军团玩法，另查资格和难度。
+    gap: 配套资源字段和版本规则待按当前构建复核。不要用缺钥匙、疲劳不足时的拒绝证明周上限生效。余量不足整次消耗时的实际扣减和失败回滚待实测。
+    sources:
+    - asrahan
+    - forest
+relations:
+  depends_on:
+  - dnf.profile.s9a5
+  - dnf.shared.dungeon
+  related_to: []
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.world.s9a5.dungeon
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/world.json
+    content_hash: 3cbe9efc0e0efba7844dfa905d27af3781481fc0605d46272b5a1a44214978d6
+  - type: file
+    path: src/automation_knowledge_system/client_builds.json
+    content_hash: 548d0cbf52d6c6367e428a0d32dd90ce5d0f3f6bd5801443fb4ff48be9a5ac22
+aliases: &id001
+- 缥缈殿
+- 缥渺殿
+- 记录室
+- 书库
+- 书库深处
+- 苏醒之森
+- 阿斯拉罕
+business:
+  domain: dungeon
+  entities: *id001
+  evidence:
+  - kind: expectation
+    grade: documented
+    statement: 记录室与书库均为 110 级，国服版本页列名望 51693。记录室单人、1 把记录室钥匙、30 疲劳、每角色每周 7 次。书库 1–4 人、每人 23 个记忆落痕、8 疲劳，不限日周入场次数。
+    source_id: world
+    source_index: 0
+  - kind: gap
+    grade: documented
+    statement: 配套资源字段和版本规则待按当前构建复核。不要用缺钥匙、疲劳不足时的拒绝证明周上限生效。余量不足整次消耗时的实际扣减和失败回滚待实测。
+    source_id: world
+    source_index: 0

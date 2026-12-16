@@ -1,0 +1,138 @@
+schema_version: '1.0'
+package:
+  id: game.dnf
+  kind: game
+  name: 游戏服务端领域与客户端验证知识
+  version: 1.2.2
+compatibility:
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+contents:
+- path: units/S9A5/characters/selection-and-tutorial.yaml
+  knowledge_ids:
+  - dnf.s9a5.lifecycle
+- path: units/S9A5/dungeons/revival-and-settlement.yaml
+  knowledge_ids:
+  - dnf.s9a5.recovery
+- path: units/S9A5/dungeons/room-actions.yaml
+  knowledge_ids:
+  - dnf.s9a5.rooms
+- path: units/S9A5/inventory/equipment-growth.yaml
+  knowledge_ids:
+  - dnf.s9a5.workshop
+- path: units/S9A5/inventory/warehouse.yaml
+  knowledge_ids:
+  - dnf.s9a5.inventory
+- path: units/S9A5/inventory/wearables.yaml
+  knowledge_ids:
+  - dnf.s9a5.wear
+- path: units/S9A5/profile.yaml
+  knowledge_ids:
+  - dnf.profile.s9a5
+- path: units/S9A5/quests/accept-and-claim.yaml
+  knowledge_ids:
+  - dnf.s9a5.quests
+- path: units/S9A5/quests/story-routes.yaml
+  knowledge_ids:
+  - dnf.s9a5.story
+- path: units/S9A5/topics/dungeon.yaml
+  knowledge_ids:
+  - dnf.topic.s9a5.dungeon
+- path: units/S9A5/topics/equipment.yaml
+  knowledge_ids:
+  - dnf.topic.s9a5.equipment
+- path: units/S9A5/topics/inventory.yaml
+  knowledge_ids:
+  - dnf.topic.s9a5.inventory
+- path: units/S9A5/topics/item.yaml
+  knowledge_ids:
+  - dnf.topic.s9a5.item
+- path: units/S9A5/topics/quest.yaml
+  knowledge_ids:
+  - dnf.topic.s9a5.quest
+- path: units/S9A5/world/dungeon.yaml
+  knowledge_ids:
+  - dnf.world.s9a5.dungeon
+- path: units/S9A5/world/equipment.yaml
+  knowledge_ids:
+  - dnf.world.s9a5.equipment
+- path: units/S9A5/world/inventory.yaml
+  knowledge_ids:
+  - dnf.world.s9a5.inventory
+- path: units/S9A5/world/item.yaml
+  knowledge_ids:
+  - dnf.world.s9a5.item
+- path: units/S9A5/world/quest.yaml
+  knowledge_ids:
+  - dnf.world.s9a5.quest
+- path: units/S9A5/world/scene.yaml
+  knowledge_ids:
+  - dnf.world.s9a5.scene
+- path: units/shared/automation/domain.yaml
+  knowledge_ids:
+  - dnf.domain
+- path: units/shared/automation/observation-troubleshooting.yaml
+  knowledge_ids:
+  - dnf.observation.troubleshooting
+- path: units/shared/automation/verification-strategy.yaml
+  knowledge_ids:
+  - dnf.verification.strategy
+- path: units/shared/domain/character.yaml
+  knowledge_ids:
+  - dnf.shared.character
+- path: units/shared/domain/currency.yaml
+  knowledge_ids:
+  - dnf.shared.currency
+- path: units/shared/domain/dungeon.yaml
+  knowledge_ids:
+  - dnf.shared.dungeon
+- path: units/shared/domain/equipment.yaml
+  knowledge_ids:
+  - dnf.shared.equipment
+- path: units/shared/domain/inventory.yaml
+  knowledge_ids:
+  - dnf.shared.inventory
+- path: units/shared/domain/item.yaml
+  knowledge_ids:
+  - dnf.shared.item
+- path: units/shared/domain/mail.yaml
+  knowledge_ids:
+  - dnf.shared.mail
+- path: units/shared/domain/npc.yaml
+  knowledge_ids:
+  - dnf.shared.npc
+- path: units/shared/domain/overview.yaml
+  knowledge_ids:
+  - dnf.shared.overview
+- path: units/shared/domain/quest.yaml
+  knowledge_ids:
+  - dnf.shared.quest
+- path: units/shared/domain/scene.yaml
+  knowledge_ids:
+  - dnf.shared.scene
+- path: units/shared/domain/shop.yaml
+  knowledge_ids:
+  - dnf.shared.shop
+- path: units/shared/domain/skill.yaml
+  knowledge_ids:
+  - dnf.shared.skill
+- path: units/shared/domain/social.yaml
+  knowledge_ids:
+  - dnf.shared.social
+- path: units/shared/domain/warehouse.yaml
+  knowledge_ids:
+  - dnf.shared.warehouse
+- path: units/shared/domain/workshop.yaml
+  knowledge_ids:
+  - dnf.shared.workshop
+- path: units/shared/inventory/workflow.yaml
+  knowledge_ids:
+  - dnf.inventory.workflow
+- path: units/shared/world/basics.yaml
+  knowledge_ids:
+  - dnf.world.shared.basics
+- path: units/shared/world/services.yaml
+  knowledge_ids:
+  - dnf.world.shared.services

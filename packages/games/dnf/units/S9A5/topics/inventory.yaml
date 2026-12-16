@@ -1,0 +1,99 @@
+schema_version: '1.0'
+id: dnf.topic.s9a5.inventory
+revision: 2
+type: guidance
+title: S9A5 背包验证
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+  client_builds:
+  - 50.7.14.0-x64
+summary: 背包和穿戴栏应在同帧读取。已占用而模板缺失时不得推断物品。 待核范围：任务道具与徽章各类格位的满包回退未核
+content:
+  format: structured
+  data:
+    concept: 容器按类别组织格子，容量判断同时考虑空格与可用堆叠余量。
+    purpose: 整理空间，为领取和换装预留落点
+    flow: 取容量与占用，选择有效目标，移动后重新取样并恢复窗口
+    precondition: 读取源格、目标格及窗口初态
+    change: 移动改变两端占用或堆叠数
+    invariant: 已占用格和可用空格不重叠，纯移动不增减物品
+    recovery: 未知、读失败和不支持分别记录，禁止推断为空
+    boundary: 满包仍可能有合堆空间，读数过期时放弃原落点
+    related:
+    - item
+    - warehouse
+    - mail
+    version_rule: 背包和穿戴栏应在同帧读取。已占用而模板缺失时不得推断物品。
+    verification: 核对物品身份、两端数量和窗口恢复。同帧检查角色、容器加载状态、实际格号和占用，再独立读取结果
+    history: 区分客户端和持久化格号，占用但模板缺失时中止
+    gap: 任务道具与徽章各类格位的满包回退未核
+    sources:
+    - driver-contract
+    - framework-scenarios
+relations:
+  depends_on:
+  - dnf.profile.s9a5
+  - dnf.shared.inventory
+  related_to:
+  - dnf.shared.item
+  - dnf.shared.warehouse
+  - dnf.shared.mail
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.topic.s9a5.inventory
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/S9A5.json
+    content_hash: f2c44cdc6c2c5c182960e0cee9a889385eeb1016e0b793a9a05cbebd17a4adc0
+  - type: file
+    path: docs/dnf/topics.json
+    content_hash: 67a263bd9e9ca0ed9aa4c07b7751046efd98eb6cc32eb36076ec58d8187810f9
+  - type: file
+    path: src/automation_knowledge_system/client_builds.json
+    content_hash: 548d0cbf52d6c6367e428a0d32dd90ce5d0f3f6bd5801443fb4ff48be9a5ac22
+  - repository: game-client-driver
+    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    path: docs/版本适配/S9A5/读回约定.md
+    content_hash: 43542c66c16d387f64a2fcd2422a252f502c84179baadfc4f3c133ece9f4c9f8
+  - repository: game-automation-framework
+    commit: 6126fa993ae4011a8d244e83dd99529db6cd16c9
+    path: docs/版本适配/S9A5/接入指南.md
+    content_hash: e7da6af996fdc04d3919f79688d20115d242bda0d5b48ab0dd128c0b695cfa57
+aliases:
+- 背包空格
+- 同帧占用
+business:
+  domain: inventory
+  entities:
+  - 同帧占用
+  evidence:
+  - kind: gap
+    grade: documented
+    statement: 任务道具与徽章各类格位的满包回退未核
+    source_id: topics
+    source_index: 1
+  - kind: implementation
+    grade: inspected
+    source_id: driver-contract
+    source_index: 3
+    statement: 雾神版本读回边界和接口契约
+  - kind: implementation
+    grade: inspected
+    source_id: framework-scenarios
+    source_index: 4
+    statement: 雾神版本业务入口及前置条件

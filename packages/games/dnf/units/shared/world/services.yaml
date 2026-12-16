@@ -1,0 +1,64 @@
+schema_version: '1.0'
+id: dnf.world.shared.services
+revision: 2
+type: guidance
+title: 玩家指引 · 赛丽亚 / 凯丽 / 克伦特
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 找强化先查凯丽，异次元气息净化与增幅先查克伦特。先确认目标装备、所处城镇和实际开放的服务。
+content:
+  format: structured
+  data:
+    summary: 找强化先查凯丽，异次元气息净化与增幅先查克伦特。先确认目标装备、所处城镇和实际开放的服务。
+    flow: 赛丽亚、凯丽、克伦特的目录线索分别为 2、17、26。换装、强化、增幅和分解是不同目的。先用菜单与版本规则核对消耗和保护条件，再按实例核对变化。
+    gap: 目录名只能帮助定位，不能证明站位、菜单可用、成功率或损失。未确认代价与许可时不做不可逆操作。
+    sources:
+    - services
+    - guide
+relations:
+  depends_on:
+  - dnf.shared.npc
+  related_to: []
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.world.shared.services
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/world.json
+    content_hash: 3cbe9efc0e0efba7844dfa905d27af3781481fc0605d46272b5a1a44214978d6
+aliases: &id001
+- 赛丽亚
+- 凯丽
+- 克伦特
+- 强化
+- 增幅
+- 净化
+business:
+  domain: npc
+  entities: *id001
+  evidence:
+  - kind: expectation
+    grade: documented
+    statement: 找强化先查凯丽，异次元气息净化与增幅先查克伦特。先确认目标装备、所处城镇和实际开放的服务。
+    source_id: world
+    source_index: 0
+  - kind: gap
+    grade: documented
+    statement: 目录名只能帮助定位，不能证明站位、菜单可用、成功率或损失。未确认代价与许可时不做不可逆操作。
+    source_id: world
+    source_index: 0

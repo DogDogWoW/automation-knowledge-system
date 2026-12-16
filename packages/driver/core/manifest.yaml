@@ -1,0 +1,71 @@
+schema_version: '1.0'
+package:
+  id: driver.core
+  name: Game Client Driver
+  kind: driver
+  version: 1.3.1
+source:
+  repository: game-client-driver
+  commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+compatibility:
+  protocol_versions:
+  - '>=1.2.0 <1.3.0'
+publishing:
+  format_version: '1'
+contents:
+- path: units/actions.yaml
+  knowledge_ids:
+  - driver.protocol.actions
+- path: units/agent_api.yaml
+  knowledge_ids:
+  - driver.protocol.agent_api
+- path: units/capabilities.yaml
+  knowledge_ids:
+  - driver.api.capabilities
+- path: units/event_recovery.yaml
+  knowledge_ids:
+  - driver.protocol.event_recovery
+- path: units/interfaces/common/actions.yaml
+  knowledge_ids:
+  - driver.interfaces.common.actions
+- path: units/interfaces/common/cli.yaml
+  knowledge_ids:
+  - driver.interfaces.common.cli
+- path: units/interfaces/common/events.yaml
+  knowledge_ids:
+  - driver.interfaces.common.events
+- path: units/interfaces/common/reads.yaml
+  knowledge_ids:
+  - driver.interfaces.common.reads
+- path: units/interfaces/common/rust.yaml
+  knowledge_ids:
+  - driver.interfaces.common.rust
+- path: units/interfaces/common/session.yaml
+  knowledge_ids:
+  - driver.interfaces.common.session
+- path: units/interfaces/dnf/actions.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.actions
+- path: units/interfaces/s9a5/client.yaml
+  knowledge_ids:
+  - driver.interfaces.s9a5.client
+- path: units/interfaces/testing/mock.yaml
+  knowledge_ids:
+  - driver.interfaces.testing.mock
+- path: units/interfaces/testing/signal-garden.yaml
+  knowledge_ids:
+  - driver.interfaces.testing.signal_garden
+- path: units/lifecycle.yaml
+  knowledge_ids:
+  - driver.protocol.lifecycle
+- path: units/operation_evidence.yaml
+  knowledge_ids:
+  - driver.debugging.operation_evidence
+- path: units/overview.yaml
+  knowledge_ids:
+  - driver.architecture.overview
+- path: units/usage.yaml
+  knowledge_ids:
+  - driver.protocol.usage
+dependencies:
+  packages: []

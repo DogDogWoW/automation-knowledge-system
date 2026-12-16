@@ -1,0 +1,45 @@
+schema_version: '1.0'
+id: dnf.shared.character
+revision: 2
+type: guidance
+title: 角色
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 角色有职业、等级、经验、属性、疲劳和当前状态，账号可能持有多个角色。
+content:
+  format: structured
+  data:
+    concept: 角色有职业、等级、经验、属性、疲劳和当前状态，账号可能持有多个角色。
+    precondition: 核对角色标识和职业
+    change: 战斗、装备或任务改变角色状态
+    verification: 分开核对基础值、加成和持久化值
+    exception: 临时增益与跨日恢复会影响差值
+relations:
+  depends_on:
+  - dnf.domain
+  related_to:
+  - dnf.shared.equipment
+  - dnf.shared.skill
+  - dnf.shared.quest
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.shared.character
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/common.json
+    content_hash: 237847205cdcd348a742387d11d50d07154814ac754268aaa8ed2f4b4da75a0c

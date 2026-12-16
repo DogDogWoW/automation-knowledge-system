@@ -1,0 +1,69 @@
+schema_version: '1.0'
+id: dnf.world.s9a5.inventory
+revision: 2
+type: guidance
+title: 玩家指引 · 背包 / 满包 / 仓库
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+  client_builds:
+  - 50.7.14.0-x64
+summary: 满包先区分直接卸下、同槽交换和新增奖励。逐项检查分类空格、负重、锁定、可用仓库与筛选条件。
+content:
+  format: structured
+  data:
+    summary: 满包先区分直接卸下、同槽交换和新增奖励。逐项检查分类空格、负重、锁定、可用仓库与筛选条件。
+    flow: 物品从背包换到穿戴栏后不可再以原背包格提交入库。每步重读物品归属，按本版计重规则重算负重；筛选未显示不能判物品丢失。
+    gap: 配套资源字段和版本规则待按当前构建复核。超重、满格、邮件补发、角色存档与界面一致性均需实测。模拟题的重量和回退规则不直接套用。
+    sources:
+    - guide
+relations:
+  depends_on:
+  - dnf.profile.s9a5
+  - dnf.shared.inventory
+  related_to: []
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.world.s9a5.inventory
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/world.json
+    content_hash: 3cbe9efc0e0efba7844dfa905d27af3781481fc0605d46272b5a1a44214978d6
+  - type: file
+    path: src/automation_knowledge_system/client_builds.json
+    content_hash: 548d0cbf52d6c6367e428a0d32dd90ce5d0f3f6bd5801443fb4ff48be9a5ac22
+aliases: &id001
+- 背包
+- 满包
+- 仓库
+- 锁定
+- 筛选
+- 负重
+business:
+  domain: inventory
+  entities: *id001
+  evidence:
+  - kind: expectation
+    grade: documented
+    statement: 满包先区分直接卸下、同槽交换和新增奖励。逐项检查分类空格、负重、锁定、可用仓库与筛选条件。
+    source_id: world
+    source_index: 0
+  - kind: gap
+    grade: documented
+    statement: 配套资源字段和版本规则待按当前构建复核。超重、满格、邮件补发、角色存档与界面一致性均需实测。模拟题的重量和回退规则不直接套用。
+    source_id: world
+    source_index: 0

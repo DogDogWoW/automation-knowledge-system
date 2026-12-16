@@ -1,0 +1,68 @@
+schema_version: '1.0'
+id: dnf.world.shared.basics
+revision: 2
+type: guidance
+title: 玩家指引 · 赛丽亚房间 / 阿拉德 / 赫顿玛尔
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 选角后以城镇为据点。阿拉德有赫顿玛尔、西海岸，根特在天界，魔界和神界要分别查版本与进度。赛丽亚房间可作中转，先读本角色可用目的地，剧情地理关系不能当作可走路线。
+content:
+  format: structured
+  data:
+    summary: 选角后以城镇为据点。阿拉德有赫顿玛尔、西海岸，根特在天界，魔界和神界要分别查版本与进度。赛丽亚房间可作中转，先读本角色可用目的地，剧情地理关系不能当作可走路线。
+    flow: 先看主线目标和引导状态。对话看对象，通关看指定入口，收集看每种缺项，交付核对奖励。城镇、选图、战斗、结算、返城分别读回，重登复核同角色。无法确认跳过引导的代价时先保留进度。
+    gap: 可见按钮可能锁定。不要用固定坐标、传送方式或一次未掉落推断入口可达性。
+    sources:
+    - guide
+    - gent
+    - magic
+    - seon
+relations:
+  depends_on:
+  - dnf.shared.overview
+  related_to: []
+activation:
+  default_projection: summary
+  projections:
+  - summary
+  - detailed
+  - source
+  triggers:
+  - dnf.world.shared.basics
+  priority: conditional
+governance:
+  status: verified
+  confidence: supported
+  evidence_grade: documented
+  source_refs:
+  - type: file
+    path: docs/dnf/world.json
+    content_hash: 3cbe9efc0e0efba7844dfa905d27af3781481fc0605d46272b5a1a44214978d6
+aliases: &id001
+- 赛丽亚房间
+- 阿拉德
+- 赫顿玛尔
+- 西海岸
+- 根特
+- 天界
+- 魔界
+- 神界
+business:
+  domain: overview
+  entities: *id001
+  evidence:
+  - kind: expectation
+    grade: documented
+    statement: 选角后以城镇为据点。阿拉德有赫顿玛尔、西海岸，根特在天界，魔界和神界要分别查版本与进度。赛丽亚房间可作中转，先读本角色可用目的地，剧情地理关系不能当作可走路线。
+    source_id: world
+    source_index: 0
+  - kind: gap
+    grade: documented
+    statement: 可见按钮可能锁定。不要用固定坐标、传送方式或一次未掉落推断入口可达性。
+    source_id: world
+    source_index: 0
