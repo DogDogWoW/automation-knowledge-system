@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>自动化知识系统</title>
+  <link rel="stylesheet" href="/ui/console.css">
+  <script src="/ui/console.js" defer></script>
+</head>
+<body>
+  <aside>
+    <a class="brand" href="#overview">自动化知识系统</a>
+    <nav aria-label="功能导航">
+      <a href="#overview">概览</a>
+      <a href="#packages">知识包</a>
+      <a href="#explorer">知识检索</a>
+      <a href="#activation">激活中心</a>
+      <a href="#sessions">上下文会话</a>
+      <a href="#sources">来源与版本</a>
+      <a href="#governance">验证与审核</a>
+      <a href="#index">索引与健康</a>
+    </nav>
+  </aside>
+  <main>
+    <header>
+      <div><h1 id="page-title">概览</h1><p id="page-description"></p></div>
+      <form id="connection" class="connection" method="post">
+        <label>项目 <input name="project" placeholder="项目 ID" autocomplete="off"></label>
+        <label>凭证 <input id="credential" type="password" placeholder="Bearer 令牌" autocomplete="off" required></label>
+        <button id="connect" disabled>连接</button>
+        <button type="button" id="disconnect" class="secondary" hidden>断开</button>
+      </form>
+    </header>
+    <p id="status" class="status" role="status">输入本机服务凭证后连接。</p>
+    <section id="workspace" aria-labelledby="page-title"></section>
+  </main>
+  <template id="overview">
+    <div class="card"><h2>运行概览</h2><button data-action="overview">刷新概览</button><div class="output"></div></div>
+    <div class="card"><h2>当前身份与权限</h2><button data-action="identity">查看凭证权限</button><div class="output"></div></div>
+  </template>
+  <template id="packages">
+    <div class="card">
+      <h2>知识包版本</h2><button data-action="packages">查看活动版本</button>
+      <button data-action="package-history" class="secondary">查看版本历史</button>
+      <div class="output"></div>
+    </div>
+    <form class="card" data-form="package">
+      <h2>校验和导入</h2>
+      <label>暂存目录 <input name="path" placeholder="例如 framework-core/1.2.0" required></label>
+      <div class="buttons"><button value="validate">校验</button><button value="import" class="secondary">导入</button></div>
+      <div class="output"></div>
+    </form>
+    <form class="card" data-form="package-version">
+      <h2>切换发布版本</h2>
+      <div class="fields"><label>知识包 ID <input name="id" required></label>
+      <label>版本 <input name="version" required></label></div>
+      <div class="buttons"><button value="activate">激活版本</button><button value="rollback" class="secondary">回滚至此版本</button></div>
+      <div class="output"></div>
+    </form>
+  </template>
+  <template id="explorer">
+    <form class="card" data-form="search">
+      <h2>查找知识</h2>
+      <label>关键词、标题或知识 ID <input name="query" placeholder="例如 事件游标恢复"></label>
+      <div class="fields"><label>游戏 <input name="game_id"></label>
+      <label>游戏版本 <input name="game_version"></label>
+      <label>Driver <input name="driver_id"></label><label>Driver 版本 <input name="driver_version"></label>
+      <label>后端 <input name="backend_id"></label><label>后端版本 <input name="backend_version"></label>
+      <label>协议版本 <input name="protocol_version"></label><label>领域 <input name="domains" placeholder="例如 driver"></label>
+      <label>知识包 ID <input name="package_id"></label><label>知识包版本 <input name="knowledge_package_version"></label>
+      <label>知识类型 <input name="type" placeholder="例如 workflow"></label>
+      <label>状态 <select name="status"><option value="verified">已验证</option><option value="deprecated">已废弃</option><option value="conflicted">有冲突</option></select></label>
+      <label>可信度 <select name="confidence"><option value="">全部</option><option value="verified">已核验</option><option value="supported">有证据</option><option value="inferred">推断</option><option value="speculative">推测</option><option value="unknown">未知</option></select></label>
+      <label>标签 <input name="tags" placeholder="多个标签用逗号分隔"></label>
+      <label>页码 <input name="page" type="number" min="1" value="1" required></label></div>
+      <button>检索</button><div class="output"></div>
+    </form>
+    <form class="card" data-form="unit">
+      <h2>知识正文与关系</h2>
+      <label>知识 ID <input name="id" required></label>
+      <div class="buttons"><button value="unit">查看正文</button><button value="impact" class="secondary">查看影响</button>
+        <button value="activations" class="secondary">查看激活记录</button></div>
+      <div class="output"></div>
+    </form>
+  </template>
+  <template id="activation">
+    <form class="card" data-form="activation">
+      <h2>任务知识</h2>
+      <label>任务 ID <input name="task" placeholder="留空时自动分配"></label>
+      <label>任务描述 <textarea name="query" rows="3" placeholder="描述要完成的任务"></textarea></label>
+      <div class="fields">
+        <label>游戏 <input name="game_id"></label><label>游戏版本 <input name="game_version"></label>
+        <label>Driver <input name="driver_id"></label><label>Driver 版本 <input name="driver_version"></label>
+        <label>后端 <input name="backend_id"></label><label>后端版本 <input name="backend_version"></label>
+        <label>框架版本 <input name="framework_version"></label><label>协议版本 <input name="protocol_version"></label>
+        <label>Skill ID <input name="skill_ids"></label>
+        <label>Token 预算 <input type="number" name="budget" min="0" value="1200" required></label>
+        <label>激活模式 <select name="mode"><option value="automatic">自动</option><option value="explicit">显式</option><option value="dynamic">动态</option></select></label>
+      </div>
+      <div class="fields">
+        <label>必需知识 ID <input name="mandatory_ids" placeholder="多个 ID 用逗号分隔"></label>
+        <label>显式知识 ID <input name="explicit_ids" placeholder="多个 ID 用逗号分隔"></label>
+        <label>排除知识 ID <input name="excluded_ids" placeholder="多个 ID 用逗号分隔"></label>
+        <label>指定投影的知识 ID <input name="projection_id"></label>
+        <label>知识投影 <select name="projection"><option value="operational">操作</option><option value="summary">摘要</option><option value="detailed">详细</option><option value="source">原文</option></select></label>
+      </div>
+      <div class="buttons"><button value="preview">预览激活</button><button value="execute" class="secondary">建立会话并激活</button></div>
+      <div class="output"></div>
+    </form>
+  </template>
+  <template id="sessions">
+    <div class="card"><h2>我的会话</h2><button data-action="sessions">刷新列表</button><div class="output"></div></div>
+    <form class="card" data-form="session">
+      <h2>会话与上下文</h2>
+      <div class="fields"><label>会话 ID <input name="id" required></label><label>Context revision <input type="number" name="revision" min="0"></label></div>
+      <label>动态扩展查询 <input name="query"></label>
+      <label>知识 ID <input name="ids" placeholder="用于显式扩展或停用，多个 ID 用逗号分隔"></label>
+      <label>关闭摘要 <input name="summary" maxlength="4000"></label>
+      <div class="buttons"><button value="bundle">查看上下文</button><button value="status" class="secondary">查看会话状态</button>
+        <button value="history" class="secondary">查看历史修订</button><button value="events" class="secondary">查看事件</button>
+        <button value="expand" class="secondary">动态扩展</button><button value="deactivate" class="secondary">停用知识</button>
+        <button value="refresh" class="secondary">刷新知识版本</button><button value="close" class="secondary">关闭会话</button></div>
+      <div class="output"></div>
+    </form>
+    <form class="card" data-form="snapshot">
+      <h2>会话快照</h2>
+      <div class="fields"><label>会话 ID <input name="session"></label><label>Context revision <input type="number" name="revision" min="0"></label>
+      <label>接收者 ID <input name="recipients" placeholder="多个 ID 用逗号分隔"></label></div>
+      <label>共享摘要 <textarea name="summary" rows="2" placeholder="填写确认可分享的摘要"></textarea></label>
+      <label>允许分享的知识 ID <input name="ids"></label>
+      <label>允许引用的证据 ID <input name="evidence" placeholder="多个 ID 用逗号分隔"></label>
+      <label>读取快照 ID <input name="snapshot"></label>
+      <div class="buttons"><button value="publish">发布给指定接收者</button><button value="read" class="secondary">读取快照</button>
+        <button value="revoke" class="secondary">撤回分享</button></div>
+      <div class="output"></div>
+    </form>
+  </template>
+  <template id="sources">
+    <form class="card" data-form="sources">
+      <h2>资料来源</h2><label>知识 ID <input name="id" required></label>
+      <div class="buttons"><button value="references">查看来源</button><button value="revisions" class="secondary">查看历次版本</button></div>
+      <div class="output"></div>
+    </form>
+  </template>
+  <template id="governance">
+    <div class="card">
+      <h2>候选与变更</h2>
+      <div class="buttons"><button data-action="candidates">候选列表</button><button data-action="change-sets" class="secondary">变更列表</button>
+        <button data-action="revalidations" class="secondary">复验队列</button><button data-action="governance-audit" class="secondary">项目审计</button></div>
+      <div class="output"></div>
+    </div>
+    <form class="card" data-form="artifact">
+      <h2>登记证据来源</h2>
+      <div class="fields"><label>类别 <select name="type"><option value="runtime_log">运行日志</option>
+        <option value="git_diff">Git Diff</option><option value="source_file">源码</option><option value="test_result">测试结果</option>
+        <option value="agent_artifact">Agent 产物</option></select></label>
+        <label>标题 <input name="title" required></label>
+        <label>可见范围 <select name="visibility"><option value="private">私有</option><option value="project">项目共享</option></select></label>
+        <label>源仓 <input name="repository"></label><label>源提交 <input name="commit"></label><label>源路径 <input name="path"></label></div>
+      <label>脱敏内容 <textarea name="content" rows="3" required></textarea></label>
+      <button>登记来源</button><div class="output"></div>
+    </form>
+    <form class="card" data-form="acquisition">
+      <h2>提取知识候选</h2>
+      <label>已登记来源 ID <input name="ids" required></label>
+      <label>拟更新的知识 ID <input name="target"></label>
+      <div class="fields"><label>游戏 <input name="game_id"></label><label>游戏版本 <input name="game_version"></label>
+        <label>Driver <input name="driver_id"></label><label>Driver 版本 <input name="driver_version"></label>
+        <label>协议版本 <input name="protocol_version"></label>
+        <label>可见范围 <select name="visibility"><option value="private">私有</option><option value="project">项目共享</option></select></label></div>
+      <button>运行采集</button><div class="output"></div>
+    </form>
+    <form class="card" data-form="candidate">
+      <h2>绑定证据、去重与复验</h2>
+      <div class="fields"><label>候选 ID <input name="id" required></label><label>来源 ID <input name="artifact"></label>
+        <label>来源行号 <input name="line" type="number" min="1" value="1"></label>
+        <label>证据立场 <select name="stance"><option value="supports">支持</option><option value="refutes">反驳</option></select></label>
+        <label>验证器 <input name="checks" value="evidence_integrity"></label><label>冲突处理理由 <input name="reason"></label></div>
+      <div class="buttons"><button value="bind-evidence">绑定证据</button><button value="deduplicate" class="secondary">查找相似知识</button>
+        <button value="resolve-conflict" class="secondary">处理冲突</button><button value="validation-plan" class="secondary">保存验证计划</button>
+        <button value="validate" class="secondary">验证候选</button><button value="submit-review" class="secondary">提交候选</button></div>
+      <div class="output"></div>
+    </form>
+    <form class="card" data-form="change-draft">
+      <h2>创建变更草稿</h2>
+      <div class="fields"><label>标题 <input name="title" required></label><label>包目录 <input name="package_path" placeholder="games/dnf" required></label>
+        <label>已提交候选 ID <input name="candidate_id"></label>
+        <label>外部 Git 提交 <input name="source_commit" pattern="[0-9a-f]{40}"></label></div>
+      <details open>
+        <summary>编辑知识文件</summary>
+        <div class="fields">
+          <label>包内文件路径 <input name="draft_path" placeholder="units/entry-rules.yaml"></label>
+          <label>文件格式 <select name="draft_kind">
+            <option value="unit">知识单元 YAML / JSON</option>
+            <option value="manifest">包清单 YAML / JSON</option>
+            <option value="markdown">Markdown</option>
+          </select></label>
+          <label>文件操作 <select name="draft_operation">
+            <option value="create">新增</option><option value="update">更新</option>
+          </select></label>
+          <label>查找关系 ID <input name="draft_relation" type="search" autocomplete="off" placeholder="输入知识 ID 或标题"></label>
+        </div>
+        <label>文件内容 <textarea name="draft_content" rows="9" spellcheck="false"></textarea></label>
+        <div class="buttons" data-draft-suggestions aria-live="polite"></div>
+        <div class="meta" data-draft-status aria-live="polite"></div>
+        <div data-draft-projections></div>
+        <button type="button" class="secondary" data-draft-append>加入文件变更</button>
+      </details>
+      <label>文件变更 JSON <textarea name="changes" rows="4"></textarea></label>
+      <button type="submit">创建草稿</button><div class="output"></div>
+    </form>
+    <form class="card" data-form="review">
+      <h2>查看与处理审核</h2>
+      <div class="fields"><label>记录类别 <select name="category"><option value="change-sets">变更</option><option value="candidates">候选</option>
+        <option value="artifacts">来源</option><option value="evidence">证据</option><option value="acquisition/jobs">采集任务</option></select></label>
+      <label>记录 ID <input name="id" required></label>
+      <label>变更修订号 <input name="revision" type="number" min="0"></label></div>
+      <label>审核理由 <input name="reason"></label>
+      <div class="buttons"><button value="read">查看记录</button><button value="validate" class="secondary">校验</button>
+        <button value="submit-review" class="secondary">提交审核</button><button value="approve" class="secondary">批准</button>
+        <button value="reject" class="secondary">拒绝</button><button value="publish" class="secondary">发布</button>
+        <button value="abandon" class="secondary">放弃草稿</button></div>
+      <div class="output"></div>
+    </form>
+    <form class="card" data-form="change-edit">
+      <h2>修订现有草稿</h2>
+      <div class="fields"><label>变更 ID <input name="id" required></label>
+        <label>当前修订 <input name="revision" type="number" min="1" required></label></div>
+      <label>文件变更 JSON <textarea name="changes" rows="5" required></textarea></label>
+      <button>保存修订</button><div class="output"></div>
+    </form>
+    <form class="card" data-form="revalidate">
+      <h2>知识复验</h2>
+      <div class="fields"><label>复验任务 ID <input name="id" required></label>
+        <label>当前修订 <input name="revision" type="number" min="1"></label>
+        <label>验证产物 ID <input name="artifacts" placeholder="多个 ID 用逗号分隔"></label>
+        <label>验证器 <input name="checks" value="evidence_integrity,test_passed"></label></div>
+      <div class="buttons"><button value="read">查看任务</button><button value="validate" class="secondary">执行复验</button></div>
+      <div class="output"></div>
+    </form>
+  </template>
+  <template id="index">
+    <div class="card">
+      <h2>索引操作</h2>
+      <div class="buttons"><button data-action="health">服务状态</button><button data-action="index" class="secondary">索引详情</button>
+        <button data-action="scan" class="secondary">扫描知识包</button><button data-action="rebuild" class="secondary">重建索引</button>
+        <button data-action="index-audit" class="secondary">索引审计</button></div>
+      <div class="output"></div>
+    </div>
+    <form class="card" data-form="index-rollback"><h2>回滚索引代次</h2>
+      <label>索引代次 <input name="generation" type="number" min="1" required></label>
+      <button>切换到指定代次</button><div class="output"></div>
+    </form>
+    <form class="card" data-form="job"><h2>索引任务</h2><label>任务 ID <input name="id" required></label><button value="lookup">查询</button><div class="output"></div></form>
+  </template>
+</body>
+</html>

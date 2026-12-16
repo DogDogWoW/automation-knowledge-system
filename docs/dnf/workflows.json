@@ -1,0 +1,669 @@
+{
+  "signal-garden/units/rules.lamps.yaml": {
+    "schema_version": "1.0",
+    "id": "signal_garden.rules.lamps",
+    "revision": 1,
+    "type": "rule",
+    "title": "信号花园的三盏灯",
+    "scope": {
+      "domains": [
+        "game"
+      ],
+      "game_ids": [
+        "signal_garden"
+      ],
+      "game_versions": [
+        "1.0.0"
+      ],
+      "driver_ids": [
+        "signal_garden"
+      ],
+      "backend_ids": [
+        "loopback-tcp"
+      ]
+    },
+    "summary": "琥珀、蓝、绿三盏信号灯同时点亮才完成关卡，熄灭任意一盏即退出完成状态。",
+    "content": {
+      "format": "markdown",
+      "path": "content/rules.lamps.md"
+    },
+    "relations": {
+      "depends_on": []
+    },
+    "activation": {
+      "default_projection": "operational",
+      "projections": [
+        "summary",
+        "operational",
+        "detailed",
+        "source"
+      ]
+    },
+    "governance": {
+      "status": "verified",
+      "confidence": "supported"
+    },
+    "aliases": [
+      "三盏信号灯",
+      "信号花园怎么过关",
+      "Signal Garden"
+    ]
+  },
+  "dnf/units/S9A5/characters/selection-and-tutorial.yaml": {
+    "schema_version": "1.0",
+    "id": "dnf.s9a5.lifecycle",
+    "revision": 1,
+    "type": "workflow",
+    "title": "雾神版本 静默启动、创建弓箭手、选角与五房教程",
+    "scope": {
+      "domains": [
+        "game"
+      ],
+      "game_ids": [
+        "dnf"
+      ],
+      "game_versions": [
+        "S9A5"
+      ]
+    },
+    "summary": "读取名册后核对角色标识与槽位归属。",
+    "content": {
+      "format": "markdown",
+      "path": "content/S9A5/characters/selection-and-tutorial.md"
+    },
+    "relations": {
+      "depends_on": [
+        "dnf.domain"
+      ]
+    },
+    "activation": {
+      "triggers": [
+        "s9a5.lifecycle"
+      ],
+      "default_projection": "operational",
+      "projections": [
+        "summary",
+        "operational",
+        "detailed",
+        "source"
+      ]
+    },
+    "governance": {
+      "status": "verified",
+      "confidence": "supported"
+    },
+    "aliases": [
+      "雾神版本 创建角色",
+      "雾神版本 静默启动",
+      "新角色教程",
+      "s9a5.character_create",
+      "s9a5.enter_tutorial",
+      "选角进城"
+    ]
+  },
+  "dnf/units/S9A5/dungeons/revival-and-settlement.yaml": {
+    "schema_version": "1.0",
+    "id": "dnf.s9a5.recovery",
+    "revision": 1,
+    "type": "workflow",
+    "title": "雾神版本 死亡倒计时、复活、结算返城与末房超时",
+    "scope": {
+      "domains": [
+        "game"
+      ],
+      "game_ids": [
+        "dnf"
+      ],
+      "game_versions": [
+        "S9A5"
+      ]
+    },
+    "summary": "清怪超时后先查询原操作与当前房间状态。",
+    "content": {
+      "format": "markdown",
+      "path": "content/S9A5/dungeons/revival-and-settlement.md"
+    },
+    "relations": {
+      "depends_on": [
+        "dnf.domain"
+      ]
+    },
+    "activation": {
+      "triggers": [
+        "s9a5.recovery"
+      ],
+      "default_projection": "operational",
+      "projections": [
+        "summary",
+        "operational",
+        "detailed",
+        "source"
+      ]
+    },
+    "governance": {
+      "status": "verified",
+      "confidence": "supported"
+    },
+    "aliases": [
+      "雾神版本 复活",
+      "死亡倒计时",
+      "结算返城",
+      "龙人之塔超时",
+      "清怪超时",
+      "I84",
+      "s9a5.dungeon_result"
+    ]
+  },
+  "dnf/units/S9A5/dungeons/room-actions.yaml": {
+    "schema_version": "1.0",
+    "id": "dnf.s9a5.rooms",
+    "revision": 1,
+    "type": "workflow",
+    "title": "雾神版本 单人副本选图、定额伤害、清怪和直接切房",
+    "scope": {
+      "domains": [
+        "game"
+      ],
+      "game_ids": [
+        "dnf"
+      ],
+      "game_versions": [
+        "S9A5"
+      ]
+    },
+    "summary": "副本和房间的状态属于当前访问。",
+    "content": {
+      "format": "markdown",
+      "path": "content/S9A5/dungeons/room-actions.md"
+    },
+    "relations": {
+      "depends_on": [
+        "dnf.domain"
+      ]
+    },
+    "activation": {
+      "triggers": [
+        "s9a5.rooms"
+      ],
+      "default_projection": "operational",
+      "projections": [
+        "summary",
+        "operational",
+        "detailed",
+        "source"
+      ]
+    },
+    "governance": {
+      "status": "verified",
+      "confidence": "supported"
+    },
+    "aliases": [
+      "雾神版本 副本",
+      "雾神版本 清怪",
+      "直接切房",
+      "定额伤害",
+      "s9a5.clear_room",
+      "s9a5.damage_monsters",
+      "s9a5.move_room",
+      "s9a5.room_operation"
+    ]
+  },
+  "dnf/units/S9A5/inventory/equipment-growth.yaml": {
+    "schema_version": "1.0",
+    "id": "dnf.s9a5.workshop",
+    "revision": 2,
+    "type": "workflow",
+    "title": "雾神版本 装备成长、升神、贴膜与拆膜历史记录",
+    "scope": {
+      "domains": [
+        "game"
+      ],
+      "game_ids": [
+        "dnf"
+      ],
+      "game_versions": [
+        "S9A5"
+      ]
+    },
+    "summary": "历史装备成长条目已停用。",
+    "content": {
+      "format": "markdown",
+      "path": "content/S9A5/inventory/equipment-growth.md"
+    },
+    "relations": {
+      "depends_on": [
+        "dnf.domain"
+      ]
+    },
+    "activation": {
+      "triggers": [
+        "s9a5.workshop"
+      ],
+      "default_projection": "summary",
+      "projections": [
+        "summary",
+        "operational",
+        "detailed",
+        "source"
+      ]
+    },
+    "governance": {
+      "status": "deprecated",
+      "confidence": "supported"
+    },
+    "aliases": [
+      "雾神版本 装备成长",
+      "升神",
+      "融合石",
+      "贴膜拆膜",
+      "成长暴击",
+      "C2173",
+      "C2135",
+      "C1739",
+      "C1740"
+    ]
+  },
+  "dnf/units/S9A5/inventory/warehouse.yaml": {
+    "schema_version": "1.0",
+    "id": "dnf.s9a5.inventory",
+    "revision": 1,
+    "type": "workflow",
+    "title": "雾神版本 同帧背包、装备、个人金库和账号金库",
+    "scope": {
+      "domains": [
+        "game"
+      ],
+      "game_ids": [
+        "dnf"
+      ],
+      "game_versions": [
+        "S9A5"
+      ]
+    },
+    "summary": "个人金库与背包需要分别读取。",
+    "content": {
+      "format": "markdown",
+      "path": "content/S9A5/inventory/warehouse.md"
+    },
+    "relations": {
+      "depends_on": [
+        "dnf.domain"
+      ]
+    },
+    "activation": {
+      "triggers": [
+        "s9a5.inventory"
+      ],
+      "default_projection": "operational",
+      "projections": [
+        "summary",
+        "operational",
+        "detailed",
+        "source"
+      ]
+    },
+    "governance": {
+      "status": "verified",
+      "confidence": "supported"
+    },
+    "aliases": [
+      "雾神版本 背包",
+      "雾神版本 仓库",
+      "个人金库",
+      "账号金库",
+      "s9a5.warehouse",
+      "s9a5.inventory"
+    ]
+  },
+  "dnf/units/S9A5/inventory/wearables.yaml": {
+    "schema_version": "1.0",
+    "id": "dnf.s9a5.wear",
+    "revision": 1,
+    "type": "workflow",
+    "title": "雾神版本 普通装备、装扮、宠物、护石符文和玉石穿脱",
+    "scope": {
+      "domains": [
+        "game"
+      ],
+      "game_ids": [
+        "dnf"
+      ],
+      "game_versions": [
+        "S9A5"
+      ]
+    },
+    "summary": "护石符文、宠物装备与玉荣分别对应不同容器。",
+    "content": {
+      "format": "markdown",
+      "path": "content/S9A5/inventory/wearables.md"
+    },
+    "relations": {
+      "depends_on": [
+        "dnf.domain"
+      ]
+    },
+    "activation": {
+      "triggers": [
+        "s9a5.wear"
+      ],
+      "default_projection": "operational",
+      "projections": [
+        "summary",
+        "operational",
+        "detailed",
+        "source"
+      ]
+    },
+    "governance": {
+      "status": "verified",
+      "confidence": "supported"
+    },
+    "aliases": [
+      "雾神版本 装备穿脱",
+      "护石符文",
+      "宠物装备",
+      "辟邪玉玉荣",
+      "装扮穿脱",
+      "wear_inventory_item",
+      "s9a5.ensure_main"
+    ]
+  },
+  "dnf/units/S9A5/quests/accept-and-claim.yaml": {
+    "schema_version": "1.0",
+    "id": "dnf.s9a5.quests",
+    "revision": 1,
+    "type": "workflow",
+    "title": "雾神版本 主线任务书、NPC 对话、接取与交付",
+    "scope": {
+      "domains": [
+        "game"
+      ],
+      "game_ids": [
+        "dnf"
+      ],
+      "game_versions": [
+        "S9A5"
+      ]
+    },
+    "summary": "主线任务按任务编号核对接取、目标达成、交付和领奖。",
+    "content": {
+      "format": "markdown",
+      "path": "content/S9A5/quests/accept-and-claim.md"
+    },
+    "relations": {
+      "depends_on": [
+        "dnf.domain"
+      ]
+    },
+    "activation": {
+      "triggers": [
+        "s9a5.quests"
+      ],
+      "default_projection": "operational",
+      "projections": [
+        "summary",
+        "operational",
+        "detailed",
+        "source"
+      ]
+    },
+    "governance": {
+      "status": "verified",
+      "confidence": "supported"
+    },
+    "aliases": [
+      "雾神版本 主线任务",
+      "接取任务",
+      "交付任务",
+      "NPC 任务菜单",
+      "s9a5.quest_book",
+      "s9a5.quest_click",
+      "任务书"
+    ]
+  },
+  "dnf/units/S9A5/quests/story-routes.yaml": {
+    "schema_version": "1.0",
+    "id": "dnf.s9a5.story",
+    "revision": 1,
+    "type": "workflow",
+    "title": "雾神版本 教程与主线演出、剧情首领和房间路线",
+    "scope": {
+      "domains": [
+        "game"
+      ],
+      "game_ids": [
+        "dnf"
+      ],
+      "game_versions": [
+        "S9A5"
+      ]
+    },
+    "summary": "剧情首领和演出依赖当前场景。",
+    "content": {
+      "format": "markdown",
+      "path": "content/S9A5/quests/story-routes.md"
+    },
+    "relations": {
+      "depends_on": [
+        "dnf.domain"
+      ]
+    },
+    "activation": {
+      "triggers": [
+        "s9a5.story"
+      ],
+      "default_projection": "operational",
+      "projections": [
+        "summary",
+        "operational",
+        "detailed",
+        "source"
+      ]
+    },
+    "governance": {
+      "status": "verified",
+      "confidence": "supported"
+    },
+    "aliases": [
+      "雾神版本 剧情对话",
+      "教程对话",
+      "主线剧情副本",
+      "黑暗雷鸣废墟",
+      "剧情首领",
+      "人偶玄关",
+      "s9a5.cinematic"
+    ]
+  },
+  "dnf/units/shared/automation/domain.yaml": {
+    "schema_version": "1.0",
+    "id": "dnf.domain",
+    "revision": 7,
+    "type": "guidance",
+    "title": "游戏服务端任务知识适用范围",
+    "scope": {
+      "domains": [
+        "game"
+      ],
+      "game_ids": [
+        "dnf"
+      ],
+      "game_versions": [
+        "S9A5"
+      ]
+    },
+    "summary": "雾神版本领域知识仅提供术语、前提及检查方法。",
+    "content": {
+      "format": "markdown",
+      "path": "content/shared/automation/domain.md"
+    },
+    "relations": {
+      "depends_on": []
+    },
+    "activation": {
+      "triggers": [
+        "domain"
+      ],
+      "default_projection": "operational",
+      "projections": [
+        "summary",
+        "operational"
+      ]
+    },
+    "governance": {
+      "status": "verified",
+      "confidence": "supported"
+    },
+    "aliases": [
+      "版本上下文 知识域",
+      "版本上下文",
+      "知识域"
+    ]
+  },
+  "dnf/units/shared/automation/observation-troubleshooting.yaml": {
+    "schema_version": "1.0",
+    "id": "dnf.observation.troubleshooting",
+    "revision": 2,
+    "type": "troubleshooting",
+    "title": "背包与控件读数缺失排查",
+    "scope": {
+      "domains": [
+        "game"
+      ],
+      "game_ids": [
+        "dnf"
+      ],
+      "game_versions": [
+        "S9A5"
+      ]
+    },
+    "summary": "查询未知或控件引用失效时，核对实例、角色场景、能力及采样覆盖。",
+    "content": {
+      "format": "markdown",
+      "path": "content/shared/automation/observation-troubleshooting.md"
+    },
+    "relations": {
+      "depends_on": [
+        "dnf.domain"
+      ]
+    },
+    "activation": {
+      "triggers": [
+        "observation.troubleshooting"
+      ],
+      "default_projection": "operational",
+      "projections": [
+        "summary",
+        "operational",
+        "detailed",
+        "source"
+      ]
+    },
+    "governance": {
+      "status": "verified",
+      "confidence": "supported"
+    },
+    "aliases": [
+      "背包查不到",
+      "窗口引用失效",
+      "读数不完整"
+    ]
+  },
+  "dnf/units/shared/automation/verification-strategy.yaml": {
+    "schema_version": "1.0",
+    "id": "dnf.verification.strategy",
+    "revision": 2,
+    "type": "strategy",
+    "title": "客户端动作与证据的核验顺序",
+    "scope": {
+      "domains": [
+        "game"
+      ],
+      "game_ids": [
+        "dnf"
+      ],
+      "game_versions": [
+        "S9A5"
+      ]
+    },
+    "summary": "组合使用已协商动作和新鲜观测，区分接纳、原生投递和独立确认结果。",
+    "content": {
+      "format": "markdown",
+      "path": "content/shared/automation/verification-strategy.md"
+    },
+    "relations": {
+      "depends_on": [
+        "dnf.domain"
+      ]
+    },
+    "activation": {
+      "triggers": [
+        "verification.strategy"
+      ],
+      "default_projection": "operational",
+      "projections": [
+        "summary",
+        "operational",
+        "detailed",
+        "source"
+      ]
+    },
+    "governance": {
+      "status": "verified",
+      "confidence": "supported"
+    },
+    "aliases": [
+      "动作证据策略",
+      "客户端回执核验",
+      "独立观察策略"
+    ]
+  },
+  "dnf/units/shared/inventory/workflow.yaml": {
+    "schema_version": "1.0",
+    "id": "dnf.inventory.workflow",
+    "revision": 2,
+    "type": "workflow",
+    "title": "城镇背包开关与独立核验",
+    "scope": {
+      "domains": [
+        "game"
+      ],
+      "game_ids": [
+        "dnf"
+      ],
+      "game_versions": [
+        "S9A5"
+      ]
+    },
+    "summary": "两版共用开关背包的工作流，分别使用匹配 Driver 的独立查询确认结果。",
+    "content": {
+      "format": "markdown",
+      "path": "content/shared/inventory/workflow.md"
+    },
+    "relations": {
+      "depends_on": [
+        "dnf.domain"
+      ]
+    },
+    "activation": {
+      "triggers": [
+        "inventory.workflow"
+      ],
+      "default_projection": "operational",
+      "projections": [
+        "summary",
+        "operational",
+        "detailed",
+        "source"
+      ]
+    },
+    "governance": {
+      "status": "verified",
+      "confidence": "supported"
+    },
+    "aliases": [
+      "背包开关",
+      "开关背包后读回",
+      "混版背包"
+    ]
+  }
+}

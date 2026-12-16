@@ -1,0 +1,169 @@
+{
+  "version": "S9A5",
+  "title": "雾神版本",
+  "level": 110,
+  "baseline": "2024-12-04",
+  "launch": "2024-09-12",
+  "region": "CN",
+  "priority": "P0",
+  "sources": [
+    {
+      "id": "driver-contract",
+      "title": "雾神版本读回边界和接口契约",
+      "repository": "game-client-driver",
+      "commit": "96573399d18fe9a6c56d6e727b08c058ebbe6b5b",
+      "path": "docs/版本适配/S9A5/读回约定.md",
+      "url": null,
+      "region": "CN",
+      "summary": "雾神版本读回边界和接口契约",
+      "grade": "inspected",
+      "content_hash": "43542c66c16d387f64a2fcd2422a252f502c84179baadfc4f3c133ece9f4c9f8"
+    },
+    {
+      "id": "framework-scenarios",
+      "title": "雾神版本业务入口及前置条件",
+      "repository": "game-automation-framework",
+      "commit": "6126fa993ae4011a8d244e83dd99529db6cd16c9",
+      "path": "docs/版本适配/S9A5/接入指南.md",
+      "url": null,
+      "region": "CN",
+      "summary": "雾神版本业务入口及前置条件",
+      "grade": "inspected",
+      "content_hash": "e7da6af996fdc04d3919f79688d20115d242bda0d5b48ab0dd128c0b695cfa57"
+    }
+  ],
+  "domains": {
+    "overview": {
+      "status": "文档参考，待验证",
+      "summary": "雾神版本聚焦角色、背包、任务及房间状态的独立读取，以实例声明能力为准。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "character": {
+      "status": "文档参考，待验证",
+      "summary": "从当前名册选择唯一角色。重用角色槽位时须重新核对实际角色身份。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "scene": {
+      "status": "文档参考，待验证",
+      "summary": "切换场景后重新读取实例、地图与角色，旧窗口和引用作废。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "item": {
+      "status": "文档参考，待验证",
+      "summary": "同模板物品可以对应多个实例，比较模板、槽位、绑定、锁定与耐久。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "inventory": {
+      "status": "文档参考，待验证",
+      "summary": "背包和穿戴栏应在同帧读取。已占用而模板缺失时不得推断物品。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "equipment": {
+      "status": "文档参考，待验证",
+      "summary": "普通穿戴同时核对穿戴栏和背包两端。护石、符文、宠物装备的条件单独判断。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "currency": {
+      "status": "文档参考，待验证",
+      "summary": "角色钱包与账号金库分开读取，余额变化不足以证明某次交易成功。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "warehouse": {
+      "status": "文档参考，待验证",
+      "summary": "个人金库与账号金库分别对照角色、格位与余额。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "mail": {
+      "status": "文档参考，待验证",
+      "summary": "需要邮件、附件与资产的独立观察，此版本不默认授予领取能力。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "shop": {
+      "status": "文档参考，待验证",
+      "summary": "价格、材料和限购状态需由对应场景提供，不推定商店操作已完成。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "npc": {
+      "status": "文档参考，待验证",
+      "summary": "核对地图、目标和菜单是否对应当前阶段。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "skill": {
+      "status": "文档参考，待验证",
+      "summary": "区分快捷栏绑定、技能学习与冷却状态。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "quest": {
+      "status": "文档参考，待验证",
+      "summary": "按任务身份与阶段分别核对接取、达成、交付和奖励。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "dungeon": {
+      "status": "文档参考，待验证",
+      "summary": "房间与副本实例共同限定事件归属，结算与返城分别读取。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "workshop": {
+      "status": "文档参考，待验证",
+      "summary": "历史成长规则仅供资料迁移参考，禁止自动启用。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    },
+    "social": {
+      "status": "文档参考，待验证",
+      "summary": "需要双方身份与结果证据。本版不推断社交功能可用。",
+      "sources": [
+        "driver-contract",
+        "framework-scenarios"
+      ]
+    }
+  },
+  "notes": [
+    "此资料按雾神版本接口和领域文档整理。仅作检索指引，不作为实机回执。",
+    "旧装备成长规则已停用，不能自动执行。"
+  ]
+}

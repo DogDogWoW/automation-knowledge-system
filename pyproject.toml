@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+license = {file = "LICENSE"}
+readme = "README.md"
+name = "automation-knowledge-system"
+version = "1.3.0"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6,<7",
+    "jsonschema>=4.23,<5",
+    "packaging>=24",
+    "markdown-it-py>=4.1,<5",
+    "starlette>=0.41,<1",
+    "uvicorn>=0.32,<1",
+    "mcp>=1.12,<2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "httpx>=0.27,<1"]
+
+[project.scripts]
+automation-knowledge = "automation_knowledge_system.cli:main"
+automation-knowledge-mcp = "automation_knowledge_system.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"automation_knowledge_system" = ["client_builds.json", "knowledge_versions.json"]
+"automation_knowledge_system.ui" = ["*.html", "*.css", "*.js"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

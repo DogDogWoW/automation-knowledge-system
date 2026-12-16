@@ -1,0 +1,4 @@
+include contracts/schemas/v1.schema.json
+include docs/dnf/*.json
+recursive-include packages *.yaml *.md *.json
+include THIRD_PARTY_NOTICES.md

@@ -1,0 +1,2390 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Automation Knowledge API",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/system/health": {
+      "get": {
+        "operationId": "get_system_health",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/system/overview": {
+      "get": {
+        "operationId": "get_system_overview",
+        "description": "按当前凭证和项目汇总已发布知识、会话、审核和近七日真实激活结果。",
+        "parameters": [{"name": "project_id", "in": "query", "schema": {"type": "string", "minLength": 1}}],
+        "responses": {
+          "200": {"description": "隔离范围内的首页摘要", "content": {"application/json": {"schema": {"allOf": [
+            {"$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"},
+            {"properties": {"result": {"$ref": "../schemas/v1.schema.json#/$defs/SystemOverview"}}}
+          ]}}}},
+          "default": {"description": "稳定错误码", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"}}}}
+        }
+      }
+    },
+    "/index/status": {
+      "get": {
+        "operationId": "get_index_status",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/index/audit": {
+      "get": {
+        "operationId": "get_index_audit",
+        "description": "列出最多 100 条索引管理操作，需维护权限。",
+        "responses": {
+          "200": {"description": "索引审计记录", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"}}}},
+          "default": {"description": "稳定错误码", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"}}}}
+        }
+      }
+    },
+    "/index/rollback": {
+      "post": {
+        "operationId": "post_index_rollback",
+        "description": "切换至已保留的 generation 并写入索引审计，需维护权限。",
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/GenerationRollbackRequest"}}}
+        },
+        "responses": {
+          "200": {"description": "已切换的 generation", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"}}}},
+          "default": {"description": "稳定错误码", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"}}}}
+        }
+      }
+    },
+    "/index/scan": {
+      "post": {
+        "operationId": "post_index_scan",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/index/rebuild": {
+      "post": {
+        "operationId": "post_index_rebuild",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/index/jobs/{job_id}": {
+      "get": {
+        "operationId": "get_index_jobs_job_id",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/packages": {
+      "get": {
+        "operationId": "get_packages",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/packages/{package_id}": {
+      "get": {
+        "operationId": "get_packages_package_id",
+        "parameters": [
+          {
+            "name": "package_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/packages/validate": {
+      "post": {
+        "operationId": "post_packages_validate",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/packages/import": {
+      "post": {
+        "operationId": "post_packages_import",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/packages/{package_id}/{version}/publish": {
+      "post": {
+        "operationId": "post_packages_package_id_version_publish",
+        "parameters": [
+          {
+            "name": "package_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/packages/{package_id}/{version}/activate": {
+      "post": {
+        "operationId": "post_packages_package_id_version_activate",
+        "parameters": [
+          {
+            "name": "package_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/packages/{package_id}/{version}/rollback": {
+      "post": {
+        "operationId": "post_packages_package_id_version_rollback",
+        "parameters": [
+          {
+            "name": "package_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/knowledge/validate-draft": {
+      "post": {
+        "operationId": "post_knowledge_validate_draft",
+        "description": "校验草稿中的 YAML、JSON 或 Markdown 文本。正式变更校验才解析本包文件路径。",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ValidateDraftRequest"}}}},
+        "responses": {
+          "200": {"description": "语法与结构校验结果及投影预览", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"}}}},
+          "default": {"description": "稳定错误码", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"}}}}
+        }
+      }
+    },
+    "/knowledge/search": {
+      "post": {
+        "operationId": "post_knowledge_search",
+        "parameters": [],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {
+          "type": "object", "required": ["schema_version"], "properties": {
+            "schema_version": {"const": "1.0"}, "query": {"type": "string"}, "project_id": {"type": "string"},
+            "scope": {"$ref": "../schemas/v1.schema.json#/$defs/Scope"},
+            "metadata_filters": {"$ref": "../schemas/v1.schema.json#/$defs/SearchMetadataFilters"},
+            "catalog": {"type": "boolean", "description": "浏览当前凭证可见的发布资产，只应用浏览者填写的范围维度。"},
+            "include_snippets": {"type": "boolean"},
+            "limit": {"type": "integer", "minimum": 1, "maximum": 100},
+            "offset": {"type": "integer", "minimum": 0}
+          }
+        }}}},
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/knowledge/{knowledge_id}": {
+      "get": {
+        "operationId": "get_knowledge_knowledge_id",
+        "parameters": [
+          {"name": "catalog", "in": "query", "schema": {"type": "boolean"}},
+          {
+            "name": "knowledge_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/knowledge/{knowledge_id}/revisions": {
+      "get": {
+        "operationId": "get_knowledge_knowledge_id_revisions",
+        "parameters": [
+          {"name": "catalog", "in": "query", "schema": {"type": "boolean"}},
+          {
+            "name": "knowledge_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/knowledge/resolve-dependencies": {
+      "post": {
+        "operationId": "post_knowledge_resolve_dependencies",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/knowledge/{knowledge_id}/references": {
+      "get": {
+        "operationId": "get_knowledge_knowledge_id_references",
+        "parameters": [
+          {"name": "catalog", "in": "query", "schema": {"type": "boolean"}},
+          {
+            "name": "knowledge_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/knowledge/{knowledge_id}/activations": {
+      "get": {
+        "operationId": "get_knowledge_activations",
+        "description": "查询当前主体的历史会话中仍可访问的该知识引用。",
+        "parameters": [
+          {"name": "knowledge_id", "in": "path", "required": true, "schema": {"type": "string", "minLength": 1}},
+          {"name": "project_id", "in": "query", "schema": {"type": "string", "minLength": 1}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100}}
+        ],
+        "responses": {
+          "200": {"description": "历史知识引用", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"}}}},
+          "default": {"description": "稳定错误码", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"}}}}
+        }
+      }
+    },
+    "/knowledge/{knowledge_id}/impact": {
+      "get": {
+        "operationId": "get_knowledge_knowledge_id_impact",
+        "parameters": [
+          {
+            "name": "knowledge_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/activation/plan": {
+      "post": {
+        "operationId": "post_activation_plan",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "result": {
+                          "$ref": "../schemas/v1.schema.json#/$defs/ActivationPlan"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/v1.schema.json#/$defs/ActivationRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/activation/execute": {
+      "post": {
+        "operationId": "post_activation_execute",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "result": {
+                          "$ref": "../schemas/v1.schema.json#/$defs/ContextBundle"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "../schemas/v1.schema.json#/$defs/ActivationRequest"
+                  },
+                  {
+                    "required": ["task_id", "project_id"]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agents/me": {
+      "get": {
+        "operationId": "get_agents_me",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "result": {
+                          "$ref": "../schemas/v1.schema.json#/$defs/Principal"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/context/sessions": {
+      "post": {
+        "operationId": "post_context_sessions",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "result": {
+                          "$ref": "../schemas/v1.schema.json#/$defs/ContextSession"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/v1.schema.json#/$defs/CreateContextSession"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "get_context_sessions",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/context/sessions/{session_id}": {
+      "get": {
+        "operationId": "get_context_sessions_session_id",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "result": {
+                          "$ref": "../schemas/v1.schema.json#/$defs/ContextSession"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/context/sessions/{session_id}/bundle": {
+      "get": {
+        "operationId": "get_context_sessions_session_id_bundle",
+        "parameters": [
+          {
+            "name": "revision",
+            "in": "query",
+            "description": "指定历史上下文版本。省略时读取当前版本。",
+            "schema": {"type": "integer", "minimum": 0}
+          },
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "result": {
+                          "$ref": "../schemas/v1.schema.json#/$defs/ContextBundle"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/context/sessions/{session_id}/events": {
+      "get": {
+        "operationId": "get_context_sessions_session_id_events",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/context/sessions/{session_id}/expand": {
+      "post": {
+        "operationId": "post_context_sessions_session_id_expand",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "result": {
+                          "$ref": "../schemas/v1.schema.json#/$defs/ContextBundle"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/v1.schema.json#/$defs/ActivationRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/context/sessions/{session_id}/refresh": {
+      "post": {
+        "operationId": "post_context_sessions_session_id_refresh",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/context/sessions/{session_id}/deactivate": {
+      "post": {
+        "operationId": "post_context_sessions_session_id_deactivate",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/context/sessions/{session_id}/rebuild": {
+      "post": {
+        "operationId": "post_context_sessions_session_id_rebuild",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/context/sessions/{session_id}/usage": {
+      "post": {
+        "operationId": "post_context_sessions_session_id_usage",
+        "description": "由会话所有者登记模型提供的实际 Token 用量。event_id 用于去重。",
+        "parameters": [{"name": "session_id", "in": "path", "required": true, "schema": {"type": "string", "minLength": 1}}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ContextUsageReport"}}}
+        },
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {"$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"},
+                    {"properties": {"result": {"$ref": "../schemas/v1.schema.json#/$defs/ContextUsageReceipt"}}}
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"}}}
+          }
+        }
+      }
+    },
+    "/context/sessions/{session_id}/close": {
+      "post": {
+        "operationId": "post_context_sessions_session_id_close",
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ContextCloseRequest"}}}
+        },
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/context/sessions/{session_id}/share": {
+      "post": {
+        "operationId": "post_context_sessions_session_id_share",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/SnapshotShareRequest"}}}},
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/context/sessions/{session_id}/snapshots": {
+      "post": {
+        "operationId": "post_context_sessions_session_id_snapshots",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/SnapshotShareRequest"}}}},
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/context/snapshots/{snapshot_id}": {
+      "get": {
+        "operationId": "get_context_snapshots_snapshot_id",
+        "parameters": [
+          {
+            "name": "snapshot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/context/snapshots/{snapshot_id}/revoke": {
+      "post": {
+        "operationId": "post_context_snapshot_revoke",
+        "description": "快照所有者可以撤回分享。重复请求返回首次撤回时间，后续读取按未找到处理。",
+        "parameters": [{"name": "snapshot_id", "in": "path", "required": true, "schema": {"type": "string", "minLength": 1}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "properties": {"schema_version": {"const": "1.0"}}, "required": ["schema_version"]}}}},
+        "responses": {
+          "200": {"description": "撤回时间", "content": {"application/json": {"schema": {"allOf": [
+            {"$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"},
+            {"properties": {"result": {"$ref": "../schemas/v1.schema.json#/$defs/SnapshotRevocation"}}}
+          ]}}}},
+          "default": {"description": "稳定错误码", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"}}}}
+        }
+      }
+    },
+    "/governance/audit": {
+      "get": {
+        "operationId": "get_governance_audit",
+        "description": "按项目和当前 ACL 列出最多 100 条治理事件，需项目审核权限。",
+        "parameters": [{"name": "project_id", "in": "query", "required": true, "schema": {"type": "string", "minLength": 1}}],
+        "responses": {
+          "200": {"description": "治理审计记录", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"}}}},
+          "default": {"description": "稳定错误码", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"}}}}
+        }
+      }
+    },
+    "/change-sets": {
+      "post": {
+        "operationId": "post_change_sets",
+        "description": "以手工文件变更或已存在的 Git 提交建立草稿。外部提交与已发布内容不兼容时返回 source_conflict。",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ChangeSetCreateRequest"}}}},
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "result": {
+                          "$ref": "../schemas/v1.schema.json#/$defs/ChangeSet"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "get_change_sets",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/change-sets/{id}": {
+      "get": {
+        "operationId": "get_change_sets_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "result": {
+                          "$ref": "../schemas/v1.schema.json#/$defs/ChangeSet"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "patch_change_sets_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "result": {
+                          "$ref": "../schemas/v1.schema.json#/$defs/ChangeSet"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/change-sets/{id}/validate": {
+      "post": {
+        "operationId": "post_change_sets_id_validate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/change-sets/{id}/submit-review": {
+      "post": {
+        "operationId": "post_change_sets_id_submit_review",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/change-sets/{id}/approve": {
+      "post": {
+        "operationId": "post_change_sets_id_approve",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ReviewDecisionRequest"}}}},
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/change-sets/{id}/reject": {
+      "post": {
+        "operationId": "post_change_sets_id_reject",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ReviewDecisionRequest"}}}},
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/change-sets/{id}/publish": {
+      "post": {
+        "operationId": "post_change_sets_id_publish",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/change-sets/{id}/abandon": {
+      "post": {
+        "operationId": "post_change_sets_id_abandon",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/revalidations": {
+      "get": {
+        "operationId": "get_revalidations",
+        "parameters": [{"name": "project_id", "in": "query", "schema": {"type": "string", "minLength": 1}}],
+        "responses": {
+          "200": {"description": "当前主体可读取的复验任务", "content": {"application/json": {"schema": {"allOf": [
+            {"$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"},
+            {"properties": {"result": {"type": "object", "required": ["items"], "properties": {"items": {"type": "array", "items": {"$ref": "../schemas/v1.schema.json#/$defs/RevalidationTask"}}}}}}
+          ]}}}},
+          "default": {"description": "稳定错误码", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"}}}}
+        }
+      }
+    },
+    "/revalidations/{id}": {
+      "get": {
+        "operationId": "get_revalidation",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string", "minLength": 1}}],
+        "responses": {
+          "200": {"description": "复验任务详情", "content": {"application/json": {"schema": {"allOf": [
+            {"$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"},
+            {"properties": {"result": {"$ref": "../schemas/v1.schema.json#/$defs/RevalidationTask"}}}
+          ]}}}},
+          "default": {"description": "稳定错误码", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"}}}}
+        }
+      }
+    },
+    "/revalidations/{id}/validate": {
+      "post": {
+        "operationId": "post_revalidation_validate",
+        "description": "按 revision 针对新取证材料运行登记的验证器，并发修订变更返回 revision_changed。",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string", "minLength": 1}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/RevalidationRequest"}}}},
+        "responses": {
+          "200": {"description": "新增验证结果的任务", "content": {"application/json": {"schema": {"allOf": [
+            {"$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"},
+            {"properties": {"result": {"$ref": "../schemas/v1.schema.json#/$defs/RevalidationTask"}}}
+          ]}}}},
+          "default": {"description": "稳定错误码", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"}}}}
+        }
+      }
+    },
+    "/artifacts": {
+      "post": {
+        "operationId": "post_artifacts",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/artifacts/{id}": {
+      "get": {
+        "operationId": "get_artifacts_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/evidence/{id}": {
+      "get": {
+        "operationId": "get_evidence_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string", "minLength": 1}
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"}
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/acquisition/jobs": {
+      "post": {
+        "operationId": "post_acquisition_jobs",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/acquisition/jobs/{id}": {
+      "get": {
+        "operationId": "get_acquisition_jobs_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/candidates": {
+      "post": {
+        "operationId": "post_candidates",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "result": {
+                          "$ref": "../schemas/v1.schema.json#/$defs/Candidate"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "get_candidates",
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/candidates/{id}": {
+      "get": {
+        "operationId": "get_candidates_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                    },
+                    {
+                      "properties": {
+                        "result": {
+                          "$ref": "../schemas/v1.schema.json#/$defs/Candidate"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/candidates/{id}/deduplicate": {
+      "post": {
+        "operationId": "post_candidates_id_deduplicate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/candidates/{id}/bind-evidence": {
+      "post": {
+        "operationId": "post_candidates_id_bind_evidence",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/candidates/{id}/resolve-conflict": {
+      "post": {
+        "operationId": "post_candidates_id_resolve_conflict",
+        "description": "记录审核员的冲突裁决，候选回到待验证状态。",
+        "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string", "minLength": 1}}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ConflictResolutionRequest"}}}
+        },
+        "responses": {
+          "200": {"description": "待验证候选", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"}}}},
+          "default": {"description": "稳定错误码", "content": {"application/json": {"schema": {"$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"}}}}
+        }
+      }
+    },
+    "/candidates/{id}/validation-plan": {
+      "post": {
+        "operationId": "post_candidates_id_validation_plan",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/candidates/{id}/validate": {
+      "post": {
+        "operationId": "post_candidates_id_validate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/candidates/{id}/submit-review": {
+      "post": {
+        "operationId": "post_candidates_id_submit_review",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "请求成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/SuccessEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "稳定错误码",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/v1.schema.json#/$defs/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
