@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: framework.skill.knowledge_dependencies
-revision: 2
+revision: 3
 type: workflow
 title: Skill 知识依赖与定向激活
 scope:
@@ -30,9 +30,9 @@ governance:
   confidence: verified
   source_refs:
   - repository: game-automation-framework
-    commit: 6126fa993ae4011a8d244e83dd99529db6cd16c9
+    commit: 913ff840e80373a57c113a91745e3cdd467e3b67
     path: docs/使用指南/知识服务接入.md
-    content_hash: 4d2aaa60bf497762bc5501b7de505c57587ecea86be16690a67dc5f93d3540a1
+    content_hash: 5c82e81e632ccfd10d216a9cc532537916b524091f612960db5ceb3298d430ac
 aliases:
 - 宿主技能依赖
 - mandatory knowledge

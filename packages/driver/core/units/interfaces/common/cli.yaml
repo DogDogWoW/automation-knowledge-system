@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.interfaces.common.cli
-revision: 8
+revision: 9
 type: api
 title: game-driverctl 命令、场景与运行诊断
 summary: Windows CLI 发现、命令透传、脚本、静默启动和正常退出。
@@ -40,27 +40,27 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: docs/接口参考/公共/命令行参数.md
     content_hash: 1eff1f2aee3252e50d8b38a15cf1d22c07c13edbb54327b11d624dc3acd1ecaa
     type: documentation
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: docs/使用指南/命令行工具.md
     content_hash: 87d33792c6beb92d81847ab4aad2fb246343bdfd3030b4bcd8ec093989721c4d
     type: documentation
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: crates/game-driverctl/src/main.rs
-    content_hash: 55e3c910217187602e7d7b458f2e50343f986d02bfa71b4f545435ab7a89798c
+    content_hash: c0bfc5094681d9ed185239af9b1d1e9df853003a577ece8f968ad1fe8fda45d8
     type: source
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: crates/game-driverctl/src/scenario.rs
     content_hash: 8b19c9add0bc70d6dc9689149fb26af40c15f964e8774130c2e3a3cd997a90fb
     type: source
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: crates/game-driverctl/src/session.rs
-    content_hash: dfece975880d1cda197502f0426a4a6903b5496beb3f9f6bf445a11b4f0353b4
+    content_hash: d10f6a8d8cf86f71fa2aecc49c0ef1609c4181a5b42a1729b53508e2bb3baa51
     type: source

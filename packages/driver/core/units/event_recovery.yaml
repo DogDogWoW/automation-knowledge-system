@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.protocol.event_recovery
-revision: 10
+revision: 11
 type: protocol
 title: Driver 事件与恢复
 scope:
@@ -30,14 +30,14 @@ governance:
   confidence: verified
   source_refs:
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: docs/接口参考/驱动协议.md
-    content_hash: db650d309bc201c8ee7e309f14a9994fac2b1a6fa7f410c0748185cabb4b7664
+    content_hash: 2169dfbc97857b263ef0675d8fb34ff1e8284417f6c313d18c71e6e7613cc967
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: crates/automation-runtime/src/lib.rs
-    content_hash: c03289e49e7b9c0b500b9aa5a0d29c49d610986f5bab82333d9f5a3a94d43e46
+    content_hash: 38c003353224a1114c7ebda3a0b1be53fcee457c628f84663adbbc0a5c81bd91
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: crates/automation-runtime/tests/generic_transport.rs
     content_hash: 7d451050ed8946de5e9409f46179620061509ede058467f039c101c2e433cb3e

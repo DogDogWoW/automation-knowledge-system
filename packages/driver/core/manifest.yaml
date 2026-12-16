@@ -3,10 +3,10 @@ package:
   id: driver.core
   name: Game Client Driver
   kind: driver
-  version: 1.3.1
+  version: 1.3.2
 source:
   repository: game-client-driver
-  commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+  commit: 54e1d46654bc94734fde8385d4945967bba6c55b
 compatibility:
   protocol_versions:
   - '>=1.2.0 <1.3.0'

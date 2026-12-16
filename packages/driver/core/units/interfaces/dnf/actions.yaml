@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.interfaces.dnf.actions
-revision: 8
+revision: 9
 type: api
 title: 客户端动作与参数
 summary: 游戏服务端回归测试中的客户端动作、JSON 参数和结果核对。
@@ -69,17 +69,17 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: docs/接口参考/客户端动作与参数.md
     content_hash: 335f03b995c2d244a6c4be349f44a620e3231b2aeafa9657dda45c050ff94a4c
     type: documentation
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: crates/driver-dnf/src/model.rs
     content_hash: f61b4b8d59aec9d6a4978e2c03058ad54b352e9b758277cb41dc7cc69b7806fa
     type: source
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: crates/driver-mock/src/lib.rs
     content_hash: db09bf8bf3d5afe8bf20503cd92329ca15cade1330575f81ceeaff19fb343bad
     type: source

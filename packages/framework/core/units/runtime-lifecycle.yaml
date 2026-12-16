@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: framework.runtime.lifecycle
-revision: 2
+revision: 3
 type: lifecycle
 title: Runtime 运行、取消与恢复
 scope:
@@ -30,7 +30,7 @@ governance:
   confidence: verified
   source_refs:
   - repository: game-automation-framework
-    commit: 6126fa993ae4011a8d244e83dd99529db6cd16c9
+    commit: 913ff840e80373a57c113a91745e3cdd467e3b67
     path: docs/架构设计/运行与验证.md
     content_hash: e7ddff21fe9ccb163be734be3fbdb658fc824ea3f775b3d6bad8b813770d265c
 aliases:

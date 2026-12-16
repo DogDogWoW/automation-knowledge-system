@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.interfaces.testing.mock
-revision: 8
+revision: 9
 type: api
 title: Mock Driver 的专用测试扩展
 summary: Mock 和备用 Mock 的测试扩展与事件语义。
@@ -59,17 +59,17 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: docs/接口参考/模拟驱动.md
     content_hash: cecb748e05950d5c33bbe2ca2207250fdc53b16b34b8be00fb489b886b30d993
     type: documentation
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: crates/driver-mock/src/lib.rs
     content_hash: db09bf8bf3d5afe8bf20503cd92329ca15cade1330575f81ceeaff19fb343bad
     type: source
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: crates/driver-mock/src/enemies.rs
     content_hash: e6199c9481a21fda1287d486e6dc1fa5c2712f9d6d1303510c9fb9ab2d92afe3
     type: source

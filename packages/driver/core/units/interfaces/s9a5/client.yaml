@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.interfaces.s9a5.client
-revision: 8
+revision: 9
 type: api
 title: 雾神版本接口目录
 summary: 雾神版本接口目录。以实例握手为准。
@@ -73,17 +73,17 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: docs/版本适配/S9A5/接口清单.md
     content_hash: 374f9af71d927f526cd093e6c95983974dc8c649b23603b97a8f31c63805313a
     type: documentation
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: crates/driver-s9a5/src/lib.rs
     content_hash: 707c8c305eb593ad3e81c8457cfcb202d676b5671f9e4c4c70a416257ffd2044
     type: source
   - repository: game-client-driver
-    commit: 96573399d18fe9a6c56d6e727b08c058ebbe6b5b
+    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
     path: docs/版本适配/S9A5/读回约定.md
     content_hash: 43542c66c16d387f64a2fcd2422a252f502c84179baadfc4f3c133ece9f4c9f8
     type: documentation
