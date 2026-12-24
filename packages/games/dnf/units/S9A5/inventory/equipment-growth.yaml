@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: dnf.s9a5.workshop
-revision: 4
+revision: 5
 type: workflow
 title: 雾神版本 装备成长、升神、贴膜与拆膜历史记录
 scope:
@@ -35,7 +35,7 @@ governance:
     content_hash: e7592f0634c1b4f6983abd15a7780124950d2ad0621c980c6353d6b323b24483
   - type: file
     path: docs/dnf/workflows.json
-    content_hash: 5f3fa262ddeaf51899ff9cbf85195ed9d9a04e77d2901ed24d8279a6aa45bd78
+    content_hash: 822652308b161b946a3c372947f726c57b26799a209c224919ac8131cf9b9052
 aliases:
 - 雾神版本 装备成长
 - 升神

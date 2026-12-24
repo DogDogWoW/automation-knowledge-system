@@ -3,7 +3,7 @@ package:
   id: game.signal_garden
   kind: game
   name: Signal Garden 原创游戏规则
-  version: 1.0.2
+  version: 1.0.3
 compatibility:
   game_ids:
   - signal_garden

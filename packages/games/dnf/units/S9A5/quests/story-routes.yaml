@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: dnf.s9a5.story
-revision: 3
+revision: 4
 type: workflow
 title: 雾神版本 教程与主线演出、剧情首领和房间路线
 scope:
@@ -35,7 +35,7 @@ governance:
     content_hash: 3fcc9a5675e54bba9803fda56316023bc51d2afb851ebdf94d0b12193e474f13
   - type: file
     path: docs/dnf/workflows.json
-    content_hash: 5f3fa262ddeaf51899ff9cbf85195ed9d9a04e77d2901ed24d8279a6aa45bd78
+    content_hash: 822652308b161b946a3c372947f726c57b26799a209c224919ac8131cf9b9052
 aliases:
 - 雾神版本 剧情对话
 - 教程对话

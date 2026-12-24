@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: dnf.observation.troubleshooting
-revision: 4
+revision: 5
 type: troubleshooting
 title: 背包与控件读数缺失排查
 scope:
@@ -35,7 +35,7 @@ governance:
     content_hash: 36fa7d8a5fbc21b90b4b9947f6f9565b555393150a5953333eda2982198a515e
   - type: file
     path: docs/dnf/workflows.json
-    content_hash: 5f3fa262ddeaf51899ff9cbf85195ed9d9a04e77d2901ed24d8279a6aa45bd78
+    content_hash: 822652308b161b946a3c372947f726c57b26799a209c224919ac8131cf9b9052
 aliases:
 - 背包查不到
 - 窗口引用失效

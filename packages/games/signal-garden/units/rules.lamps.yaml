@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: signal_garden.rules.lamps
-revision: 3
+revision: 4
 type: rule
 title: 信号花园的三盏灯
 scope:
@@ -36,7 +36,7 @@ governance:
     content_hash: 45d945ecdee70340fe885a3f93c364022ca540e520ed4e140ed9adfb54fb7c16
   - type: file
     path: docs/dnf/workflows.json
-    content_hash: 5f3fa262ddeaf51899ff9cbf85195ed9d9a04e77d2901ed24d8279a6aa45bd78
+    content_hash: 822652308b161b946a3c372947f726c57b26799a209c224919ac8131cf9b9052
 aliases:
 - 三盏信号灯
 - 信号花园怎么过关

@@ -1,8 +1,8 @@
 schema_version: '1.0'
 id: dnf.inventory.workflow
-revision: 4
+revision: 5
 type: workflow
-title: 雾神城镇背包的独立读回
+title: 城镇背包开关与独立核验
 scope:
   domains:
   - game
@@ -10,7 +10,7 @@ scope:
   - dnf
   game_versions:
   - S9A5
-summary: 在雾神城镇核对当前角色，按实例公开的能力读取背包栏位或穿戴容器，并保留未加载与未知状态。
+summary: 雾神当前未绑定背包窗口开关。仅在实例同时支持开关和窗口状态查询时操作，并独立核对同一角色的窗口状态。
 content:
   format: markdown
   path: content/shared/inventory/workflow.md
@@ -27,18 +27,19 @@ activation:
   - detailed
   - source
 governance:
-  status: candidate
-  confidence: unknown
+  status: verified
+  confidence: supported
   source_refs:
   - type: package
     path: content/shared/inventory/workflow.md
-    content_hash: 876986d55f72ff9042815c8c7e0c2861347bba062fb2881b220ebd2a8b678a35
+    content_hash: 147276c7c936199367bdf97e92967071f672881b68888fdb10704f20c85bae31
   - type: file
     path: docs/dnf/workflows.json
-    content_hash: 5f3fa262ddeaf51899ff9cbf85195ed9d9a04e77d2901ed24d8279a6aa45bd78
+    content_hash: 822652308b161b946a3c372947f726c57b26799a209c224919ac8131cf9b9052
 aliases:
-- 雾神背包栏位
-- 背包独立读回
-- panel.read
-- panels.read
-- inventory.wearable_slots
+- 背包开关
+- 开关背包后读回
+- 混版背包
+- 背包窗口开关
+- ui.set_panel_open
+- ui.panel_state
