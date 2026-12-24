@@ -18,4 +18,4 @@ dependencies:
   packages: []
 source:
   repository: game-automation-framework
-  commit: 72c88c9289997bddf53ca2d0dc766a8c4b939a7c
+  commit: 28595e4034c34915ab7835631888b29a5f8cfee0

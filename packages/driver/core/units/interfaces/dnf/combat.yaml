@@ -32,7 +32,7 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: contracts/combat.json
     content_hash: 9797829fb5ad55218c0df372ca735f5efcf3dda720718d99fd6d8297d7288cdd
     type: source

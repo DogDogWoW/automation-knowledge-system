@@ -34,17 +34,17 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/接口参考/公共/会话与身份.md
     content_hash: 0e92c0a40a54dcf00a94f16083fe380069ccf16b5c7bee2d274145e3c14ebcfe
     type: documentation
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/driver-api/src/lib.rs
     content_hash: 3b7b5e647307f31057a8b56bd02a33d98533c741ccf197ec0023fe54c2f3c7e7
     type: source
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/automation-runtime/src/lib.rs
-    content_hash: c08e2831d17cef3fb818590020780c639e5b2346c0647305722e22d21652cefd
+    content_hash: b97e58d989ecb9ca3e37e20d3cc23df60dbf779295daaa0ac37d4b1b8243f064
     type: source

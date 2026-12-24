@@ -30,7 +30,7 @@ governance:
   confidence: verified
   source_refs:
   - repository: game-automation-framework
-    commit: 72c88c9289997bddf53ca2d0dc766a8c4b939a7c
+    commit: 28595e4034c34915ab7835631888b29a5f8cfee0
     path: docs/使用指南/知识服务接入.md
     content_hash: 0e26ea3dd27d412a91a2a29d41da71503a7b04cb2ccd29670ac93f5e89f07111
 aliases:

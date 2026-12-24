@@ -56,17 +56,17 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/接口参考/模拟驱动.md
     content_hash: faa8d26d6c6baf108ee4a03507771aeec017e2238babaab0ed7e34b359239000
     type: documentation
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/driver-mock/src/lib.rs
     content_hash: 434d4db8d114e87b6cbf7aa7f4c16bf5289363e36d3f907d5148eabaa5adb81a
     type: source
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/driver-mock/contracts/fixture.json
     content_hash: c00fb40731fbd1094eb47da7a2d42745b4c0c184caed562f0d6383b1d0dda457
     type: source

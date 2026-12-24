@@ -32,17 +32,17 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/接口参考/客户端动作与参数.md
     content_hash: 4f7555870da6fe683caa2cef7bcf5525a28a2e2829e8362f0074066fdc951ef2
     type: documentation
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/driver-dnf-core/src/registry.rs
     content_hash: d631b98142e86cee14ca2042f3b268211a00e0673223eb7e4d99e283152e9baa
     type: source
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/game-driverctl/src/biz/mod.rs
     content_hash: 4e5ccc1d42f9870e0fa09f7e01ec319acd596d259e3ca87caac6f4b1e6615fcb
     type: source

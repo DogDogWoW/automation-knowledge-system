@@ -48,7 +48,7 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: contracts/ui.json
     content_hash: b5ef3cb2bd254f92a41de25250b8663e43488dac9321e963627247b7c7fab2f2
     type: source

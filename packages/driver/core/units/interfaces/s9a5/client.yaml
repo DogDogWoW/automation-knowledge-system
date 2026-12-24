@@ -110,22 +110,22 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/版本适配/S9A5/接口清单.md
     content_hash: e0806a4dd809343e8671f9b37be3e86559b4c9bbeec38fc39eb1dc0d1446398b
     type: documentation
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/driver-s9a5/src/modules.rs
     content_hash: d6d49bfc9dabc8bf3cb8f93d914a52a88aa7bc0fc683e4e714d48978c0195efb
     type: source
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/driver-s9a5/tests/coverage.json
     content_hash: ac089ad7e9f9464445692f3158fa7b800515bea2c7f9f60d4b5d80a51378d350
     type: source
   - repository: game-client-driver
-    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/版本适配/S9A5/读回约定.md
     content_hash: 8e4efb4b298f6eb2042217d43320d8889906ad71849aee23dd23535779d24325
     type: documentation
