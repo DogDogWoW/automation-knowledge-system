@@ -1,0 +1,54 @@
+schema_version: '1.0'
+id: driver.interfaces.dnf.ui
+revision: 9
+type: api
+title: DNF 业务契约 · ui
+summary: 静态契约目录。能力、版本、范围和证据以目标实例协商为准。
+aliases:
+- ui.acknowledge_awakening
+- ui.click
+- ui.close_client
+- ui.menu_entries
+- ui.menu_target
+- ui.open_game_menu
+- ui.panel_closed
+- ui.panel_opened
+- ui.panel_state
+- ui.panel_tab_changed
+- ui.return_to_town
+- ui.select_entry
+- ui.select_entry_text
+- ui.set_checked
+- ui.set_entry_selected
+- ui.set_panel_open
+- ui.set_text
+- ui.set_value
+- ui.window_roots
+- ui.xui_snapshot
+scope:
+  domains:
+  - driver
+  game_ids:
+  - dnf
+  protocol_versions:
+  - '>=1.2.0 <1.3.0'
+content:
+  format: markdown
+  path: content/interfaces/dnf/ui.md
+activation:
+  triggers: []
+  default_projection: operational
+  projections:
+  - summary
+  - operational
+  - detailed
+  - source
+governance:
+  status: verified
+  confidence: supported
+  source_refs:
+  - repository: game-client-driver
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    path: contracts/ui.json
+    content_hash: b5ef3cb2bd254f92a41de25250b8663e43488dac9321e963627247b7c7fab2f2
+    type: source

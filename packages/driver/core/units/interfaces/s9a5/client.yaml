@@ -1,53 +1,90 @@
 schema_version: '1.0'
 id: driver.interfaces.s9a5.client
-revision: 9
+revision: 10
 type: api
-title: 雾神版本接口目录
-summary: 雾神版本接口目录。以实例握手为准。
+title: S9A5 · 雾神版本业务契约与迁移对照
+summary: 雾神版本业务契约与旧意图迁移。以实例协商为准。
 aliases:
 - 雾神版本 Driver 接口
-- s9a5.action_binding
-- s9a5.character_create
-- s9a5.character_roster
-- s9a5.clear_room
-- s9a5.click_quest_book
-- s9a5.click_quest_dialogue
-- s9a5.damage_monsters
-- s9a5.dungeon_catalogue
-- s9a5.dungeon_ground_items
-- s9a5.dungeon_result
-- s9a5.move_room
-- s9a5.npc_menu
-- s9a5.open_npc_menu
-- s9a5.ordinary_vigilante
-- s9a5.quest_book
-- s9a5.quest_dialogue
-- s9a5.room
-- s9a5.room_operation
-- s9a5.select_npc_menu_action
-- s9a5.skill_bar
-- s9a5.skill_bar_drag
-- s9a5.skill_bar_layout
-- s9a5.skill_panel_draft
-- s9a5.skill_panel_learn
-- s9a5.skill_panel_scroll
-- s9a5.skill_panel_select
-- s9a5.town_npcs
-- s9a5.town_travel
-- s9a5.town_walk
-- s9a5.training_109
-- s9a5.training_113
-- s9a5.training_115
-- s9a5.training_critical
-- s9a5.training_hp
-- s9a5.training_icons
-- s9a5.training_monster
-- s9a5.training_objects
-- s9a5.training_panel
-- s9a5.training_tp
-- s9a5.warehouse
-- s9a5.wear_equipment
-- s9a5.wearable_inventory
+- character.creation
+- character.current
+- character.roster
+- combat.vigilante_state
+- dungeon.catalogue
+- dungeon.room
+- input.action_binding
+- input.key_bindings
+- input.movement_bindings
+- inventory.wearable_slots
+- loot.room_items
+- npc.menu
+- npc.town
+- quest.book
+- quest.dialogue
+- settlement.stage
+- skill.grid
+- skill.learned
+- skill.learning
+- skill.shortcut_state
+- skill.shortcuts
+- training.buff
+- training.critical
+- training.cutting_shadow
+- training.health
+- training.monster
+- training.panel
+- training.shortcut_icons
+- training.skill_objects
+- training.tp
+- ui.menu_target
+- warehouse.list
+- warehouse.slots
+- character.open_confirmation
+- character.prepare_name
+- character.return_to_roster
+- character.select
+- character.submit_creation
+- dungeon.enter_selected
+- dungeon.move_room
+- dungeon.select_by_id
+- equipment.change_worn_item
+- input.move
+- input.press_binding
+- input.press_binding_chord
+- input.press_key
+- input.tap_key
+- npc.open_menu
+- npc.select_menu_option
+- quest.accept_from_book
+- quest.accept_from_dialogue
+- quest.complete_from_book
+- quest.complete_from_dialogue
+- quest.open_book
+- quest.select
+- quest.select_page
+- skill.confirm_learn
+- skill.decrease_draft
+- skill.increase_draft
+- skill.learn
+- skill.move_shortcut
+- skill.scroll_grid
+- skill.select
+- town.walk_direction
+- training.clear
+- training.reset_skill_cooldown
+- training.return_to_town
+- training.select_health
+- training.select_monster
+- training.set_critical
+- training.summon
+- ui.acknowledge_awakening
+- ui.close_client
+- ui.open_game_menu
+- ui.return_to_town
+- dungeon.test_clear_room
+- dungeon.test_damage_monsters
+- dungeon.test_kill_monsters
+- dungeon.test_move_room
 scope:
   domains:
   - driver
@@ -73,17 +110,22 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: docs/版本适配/S9A5/接口清单.md
-    content_hash: 374f9af71d927f526cd093e6c95983974dc8c649b23603b97a8f31c63805313a
+    content_hash: e0806a4dd809343e8671f9b37be3e86559b4c9bbeec38fc39eb1dc0d1446398b
     type: documentation
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
-    path: crates/driver-s9a5/src/lib.rs
-    content_hash: 707c8c305eb593ad3e81c8457cfcb202d676b5671f9e4c4c70a416257ffd2044
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    path: crates/driver-s9a5/src/modules.rs
+    content_hash: d6d49bfc9dabc8bf3cb8f93d914a52a88aa7bc0fc683e4e714d48978c0195efb
     type: source
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    path: crates/driver-s9a5/tests/coverage.json
+    content_hash: ac089ad7e9f9464445692f3158fa7b800515bea2c7f9f60d4b5d80a51378d350
+    type: source
+  - repository: game-client-driver
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: docs/版本适配/S9A5/读回约定.md
-    content_hash: 43542c66c16d387f64a2fcd2422a252f502c84179baadfc4f3c133ece9f4c9f8
+    content_hash: 8e4efb4b298f6eb2042217d43320d8889906ad71849aee23dd23535779d24325
     type: documentation

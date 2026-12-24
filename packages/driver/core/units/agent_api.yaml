@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.protocol.agent_api
-revision: 11
+revision: 12
 type: protocol
 title: Driver Agent API
 scope:
@@ -30,14 +30,14 @@ governance:
   confidence: verified
   source_refs:
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: docs/接口参考/驱动协议.md
-    content_hash: 2169dfbc97857b263ef0675d8fb34ff1e8284417f6c313d18c71e6e7613cc967
+    content_hash: f3ba2eea411605935ba1a328ed7fd9f8b200b29881caab58b3b1ed5df8723254
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: crates/driver-api/src/lib.rs
-    content_hash: 971d430356a90d14045c3a4c83a913d14bafbca4fb166423338e7f4a612567c1
+    content_hash: 3b7b5e647307f31057a8b56bd02a33d98533c741ccf197ec0023fe54c2f3c7e7
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: crates/automation-runtime/src/lib.rs
-    content_hash: 38c003353224a1114c7ebda3a0b1be53fcee457c628f84663adbbc0a5c81bd91
+    content_hash: c08e2831d17cef3fb818590020780c639e5b2346c0647305722e22d21652cefd

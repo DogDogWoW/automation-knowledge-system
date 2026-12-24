@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.interfaces.common.cli
-revision: 9
+revision: 10
 type: api
 title: game-driverctl 命令、场景与运行诊断
 summary: Windows CLI 发现、命令透传、脚本、静默启动和正常退出。
@@ -9,6 +9,9 @@ aliases:
 - Driver CLI 使用
 - game-driverctl start
 - wait.state
+- version
+- doctor
+- biz
 - sessions
 - start
 - run
@@ -40,27 +43,27 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: docs/接口参考/公共/命令行参数.md
-    content_hash: 1eff1f2aee3252e50d8b38a15cf1d22c07c13edbb54327b11d624dc3acd1ecaa
+    content_hash: 7796dd7bcd934031440e40753b75c31a976b3691f37df5712e634d7386ea4f09
     type: documentation
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: docs/使用指南/命令行工具.md
-    content_hash: 87d33792c6beb92d81847ab4aad2fb246343bdfd3030b4bcd8ec093989721c4d
+    content_hash: 13a7aa46bcf0b61259744b020ce9acc97e0dd5fde7e87a69a2136e29d0e2c478
     type: documentation
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: crates/game-driverctl/src/main.rs
-    content_hash: c0bfc5094681d9ed185239af9b1d1e9df853003a577ece8f968ad1fe8fda45d8
+    content_hash: 8d4b303d80958556d554948ea881058644462fdb806b7baa6c23558a91b85f5a
     type: source
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: crates/game-driverctl/src/scenario.rs
-    content_hash: 8b19c9add0bc70d6dc9689149fb26af40c15f964e8774130c2e3a3cd997a90fb
+    content_hash: de47271f275927cefc8a3b204bc04a2943bb8e6e5a8aff94e93103ba4e860599
     type: source
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: crates/game-driverctl/src/session.rs
-    content_hash: d10f6a8d8cf86f71fa2aecc49c0ef1609c4181a5b42a1729b53508e2bb3baa51
+    content_hash: 7cee47917d51b5fedfc3b672473f8cb39960d47efc487d505da534bf2f4d1422
     type: source

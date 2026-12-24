@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.architecture.overview
-revision: 10
+revision: 11
 type: architecture
 title: Driver 分层与后端
 scope:
@@ -30,22 +30,22 @@ governance:
   confidence: verified
   source_refs:
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: docs/接口参考/驱动协议.md
-    content_hash: 2169dfbc97857b263ef0675d8fb34ff1e8284417f6c313d18c71e6e7613cc967
+    content_hash: f3ba2eea411605935ba1a328ed7fd9f8b200b29881caab58b3b1ed5df8723254
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: docs/架构设计/分层规范.md
-    content_hash: 65e42c2cdd6746028acaadb51bf88ead33ae46f63d7d43d8f334cc5503304f29
+    content_hash: 89a12a1aeefc0fce036ecc683d760603545fd929800581425677b242145bf5f7
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: crates/driver-api/src/lib.rs
-    content_hash: 971d430356a90d14045c3a4c83a913d14bafbca4fb166423338e7f4a612567c1
+    content_hash: 3b7b5e647307f31057a8b56bd02a33d98533c741ccf197ec0023fe54c2f3c7e7
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: crates/automation-runtime/tests/generic_transport.rs
     content_hash: 7d451050ed8946de5e9409f46179620061509ede058467f039c101c2e433cb3e
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: docs/使用指南/信号花园.md
-    content_hash: fab921d11d58b961b8957d76a45f8444e52a2dabddf4216298ae9ca8827a475d
+    content_hash: 78cfb035bc8ea4aa169033b8ac6f85a68fb33c318fd2c1d642d110d9a60886e1

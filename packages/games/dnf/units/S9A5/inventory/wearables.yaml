@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: dnf.s9a5.wear
-revision: 2
+revision: 3
 type: workflow
 title: 雾神版本 普通装备、装扮、宠物、护石符文和玉石穿脱
 scope:
@@ -35,7 +35,7 @@ governance:
     content_hash: b42c0516487e8354dd0795f44cc3c36c897157bdd6a97aac23438b7bea7b2429
   - type: file
     path: docs/dnf/workflows.json
-    content_hash: 277c599e023b4d1a76757fa50d2117950c208a8e9de0036e11ac941aece8b422
+    content_hash: 5f3fa262ddeaf51899ff9cbf85195ed9d9a04e77d2901ed24d8279a6aa45bd78
 aliases:
 - 雾神版本 装备穿脱
 - 护石符文

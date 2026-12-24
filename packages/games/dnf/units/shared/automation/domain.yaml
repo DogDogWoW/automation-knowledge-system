@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: dnf.domain
-revision: 8
+revision: 9
 type: guidance
 title: 游戏服务端任务知识适用范围
 scope:
@@ -32,7 +32,7 @@ governance:
     content_hash: 0fc14abd6bc1d6c13ccea20568249bd0ef7876129b76558fae401468de299bb1
   - type: file
     path: docs/dnf/workflows.json
-    content_hash: 277c599e023b4d1a76757fa50d2117950c208a8e9de0036e11ac941aece8b422
+    content_hash: 5f3fa262ddeaf51899ff9cbf85195ed9d9a04e77d2901ed24d8279a6aa45bd78
 aliases:
 - 版本上下文 知识域
 - 版本上下文

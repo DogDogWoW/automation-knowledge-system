@@ -1,43 +1,40 @@
 schema_version: '1.0'
 id: driver.interfaces.testing.mock
-revision: 9
+revision: 10
 type: api
-title: Mock Driver 的专用测试扩展
-summary: Mock 和备用 Mock 的测试扩展与事件语义。
+title: Mock 实例与离线验收
+summary: Mock 和备用 Mock 的业务契约与模拟数据准备。
 aliases:
 - Mock Driver 接口
-- mock.navigation
-- mock.update_room_enemy
-- mock_alt.storage_state
-- mock.identity
-- mock.return_to_characters
-- mock.equip
-- mock.duplicate_weapon_template
-- mock.consumable_operation
-- mock.repair_weapon
-- mock.set_sort_lock
-- mock.set_stack_count
-- mock.redistribute_stack
-- mock.relocate_bag_equipment
-- mock.pet_inventory
-- mock.consume_pet_food
-- mock.equip_avatar
-- mock.set_skill_slot
-- mock.set_skill_binding
-- mock.set_skill_level
-- mock.learned_skills
-- mock.set_skill_points
-- mock.manual_cast
-- mock.open_settings
-- mock.open_combo
-- mock.open_list
-- mock.open_edit
-- mock.open_modal
-- mock.clear_dungeon
-- mock.set_vital
-- mock.dungeon_map
-- mock.dungeon_room_enemies
-- xui.snapshot/1
+- fixture.select_character
+- fixture.navigation
+- fixture.update_room_enemy
+- fixture.identity
+- fixture.return_to_characters
+- fixture.move
+- fixture.open_settings
+- fixture.open_combo
+- fixture.open_edit
+- fixture.open_list
+- fixture.open_modal
+- fixture.clear_dungeon
+- fixture.set_vital
+- fixture.manual_cast
+- fixture.set_skill_slot
+- fixture.set_skill_binding
+- fixture.set_skill_level
+- fixture.set_skill_points
+- fixture.equip
+- fixture.equip_avatar
+- fixture.duplicate_weapon_template
+- fixture.repair_weapon
+- fixture.set_sort_lock
+- fixture.set_stack_count
+- fixture.redistribute_stack
+- fixture.relocate_bag_equipment
+- fixture.consume_pet_food
+- fixture.use_consumable
+- fixture.pickup_consumable
 scope:
   domains:
   - driver
@@ -59,17 +56,17 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: docs/接口参考/模拟驱动.md
-    content_hash: cecb748e05950d5c33bbe2ca2207250fdc53b16b34b8be00fb489b886b30d993
+    content_hash: faa8d26d6c6baf108ee4a03507771aeec017e2238babaab0ed7e34b359239000
     type: documentation
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
     path: crates/driver-mock/src/lib.rs
-    content_hash: db09bf8bf3d5afe8bf20503cd92329ca15cade1330575f81ceeaff19fb343bad
+    content_hash: 434d4db8d114e87b6cbf7aa7f4c16bf5289363e36d3f907d5148eabaa5adb81a
     type: source
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
-    path: crates/driver-mock/src/enemies.rs
-    content_hash: e6199c9481a21fda1287d486e6dc1fa5c2712f9d6d1303510c9fb9ab2d92afe3
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    path: crates/driver-mock/contracts/fixture.json
+    content_hash: c00fb40731fbd1094eb47da7a2d42745b4c0c184caed562f0d6383b1d0dda457
     type: source

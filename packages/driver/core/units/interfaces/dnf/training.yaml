@@ -1,0 +1,50 @@
+schema_version: '1.0'
+id: driver.interfaces.dnf.training
+revision: 9
+type: api
+title: DNF 业务契约 · training
+summary: 静态契约目录。能力、版本、范围和证据以目标实例协商为准。
+aliases:
+- training.buff
+- training.clear
+- training.critical
+- training.cutting_shadow
+- training.health
+- training.monster
+- training.panel
+- training.reset_skill_cooldown
+- training.return_to_town
+- training.select_health
+- training.select_monster
+- training.set_critical
+- training.shortcut_icons
+- training.skill_objects
+- training.summon
+- training.tp
+scope:
+  domains:
+  - driver
+  game_ids:
+  - dnf
+  protocol_versions:
+  - '>=1.2.0 <1.3.0'
+content:
+  format: markdown
+  path: content/interfaces/dnf/training.md
+activation:
+  triggers: []
+  default_projection: operational
+  projections:
+  - summary
+  - operational
+  - detailed
+  - source
+governance:
+  status: verified
+  confidence: supported
+  source_refs:
+  - repository: game-client-driver
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    path: contracts/training.json
+    content_hash: f544ae1d250e01db43e44830a68948a9eea7db4fb5abdd59cc100b67c59e3588
+    type: source

@@ -1,0 +1,38 @@
+schema_version: '1.0'
+id: driver.interfaces.dnf.settlement
+revision: 9
+type: api
+title: DNF 业务契约 · settlement
+summary: 静态契约目录。能力、版本、范围和证据以目标实例协商为准。
+aliases:
+- settlement.reselect
+- settlement.retry
+- settlement.return_for_run
+- settlement.stage
+scope:
+  domains:
+  - driver
+  game_ids:
+  - dnf
+  protocol_versions:
+  - '>=1.2.0 <1.3.0'
+content:
+  format: markdown
+  path: content/interfaces/dnf/settlement.md
+activation:
+  triggers: []
+  default_projection: operational
+  projections:
+  - summary
+  - operational
+  - detailed
+  - source
+governance:
+  status: verified
+  confidence: supported
+  source_refs:
+  - repository: game-client-driver
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    path: contracts/settlement.json
+    content_hash: 912867eccd71096e456dfb0669b9f9201ec629be43f25117668d929d88a69e2e
+    type: source

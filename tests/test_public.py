@@ -6,10 +6,11 @@ def test_garden_scope_and_rollback(tmp_path):
     packages = Path(__file__).resolve().parents[1] / "packages"
     engine = KnowledgeEngine(tmp_path / "index.sqlite3", packages)
     generation = engine.rebuild()["generation"]
-    scope = {"game_id": "signal_garden", "game_version": "1.0.0", "driver_id": "signal_garden",
-             "driver_version": "1.0.0", "backend_id": "loopback-tcp"}
+    scope = {"game_id": "signal_garden", "game_version": "2.0.0", "driver_id": "signal_garden",
+             "driver_version": "2.0.0", "backend_id": "loopback-tcp"}
     key = "signal_garden.rules.lamps"
     assert engine.get(key, scope=scope)["id"] == key
+    assert not engine.search({"query": key, "scope": dict(scope, game_version="1.0.0")})["items"]
     other = {"game_id": "dnf", "game_version": "fixture-other"}
     assert not engine.search({"query": key, "scope": other})["items"]
     engine.rebuild([packages / "games/dnf"])

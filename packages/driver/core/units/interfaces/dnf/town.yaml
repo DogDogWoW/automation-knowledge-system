@@ -1,0 +1,36 @@
+schema_version: '1.0'
+id: driver.interfaces.dnf.town
+revision: 9
+type: api
+title: DNF 业务契约 · town
+summary: 静态契约目录。能力、版本、范围和证据以目标实例协商为准。
+aliases:
+- town.position_sampled
+- town.walk_direction
+scope:
+  domains:
+  - driver
+  game_ids:
+  - dnf
+  protocol_versions:
+  - '>=1.2.0 <1.3.0'
+content:
+  format: markdown
+  path: content/interfaces/dnf/town.md
+activation:
+  triggers: []
+  default_projection: operational
+  projections:
+  - summary
+  - operational
+  - detailed
+  - source
+governance:
+  status: verified
+  confidence: supported
+  source_refs:
+  - repository: game-client-driver
+    commit: 710f6f108cf54f745e4cd61132729f8e19323741
+    path: contracts/town.json
+    content_hash: 2496d2f0f8959f5f2acb11be8a1f7225cc1a9b27f0375f7b7f4a126a22278ca1
+    type: source

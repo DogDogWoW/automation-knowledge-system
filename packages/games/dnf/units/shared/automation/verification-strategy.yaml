@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: dnf.verification.strategy
-revision: 3
+revision: 4
 type: strategy
 title: 客户端动作与证据的核验顺序
 scope:
@@ -10,7 +10,7 @@ scope:
   - dnf
   game_versions:
   - S9A5
-summary: 组合使用已协商动作和新鲜观测，区分接纳、原生投递和独立确认结果。
+summary: 按实例实际绑定选择动作与读回，分别核对接纳、投递和独立观察到的业务结果。
 content:
   format: markdown
   path: content/shared/automation/verification-strategy.md
@@ -27,16 +27,17 @@ activation:
   - detailed
   - source
 governance:
-  status: verified
-  confidence: supported
+  status: candidate
+  confidence: unknown
   source_refs:
   - type: package
     path: content/shared/automation/verification-strategy.md
-    content_hash: ff09d53f925386917f000ecbbe59ab3c941df2b90d6f0dd1b244b1f126cd258e
+    content_hash: 7673fafdf6b15c64a2207e14d8f3509429f2fec7a164cf501abdcc98040a14fa
   - type: file
     path: docs/dnf/workflows.json
-    content_hash: 277c599e023b4d1a76757fa50d2117950c208a8e9de0036e11ac941aece8b422
+    content_hash: 5f3fa262ddeaf51899ff9cbf85195ed9d9a04e77d2901ed24d8279a6aa45bd78
 aliases:
 - 动作证据策略
 - 客户端回执核验
 - 独立观察策略
+- dnf.contracts

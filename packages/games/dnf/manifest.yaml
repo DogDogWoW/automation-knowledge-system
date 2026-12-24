@@ -3,7 +3,7 @@ package:
   id: game.dnf
   kind: game
   name: 游戏服务端领域与客户端验证知识
-  version: 1.2.2
+  version: 1.2.3
 compatibility:
   game_ids:
   - dnf
