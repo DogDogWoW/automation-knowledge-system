@@ -1,51 +1,14 @@
 schema_version: '1.0'
 id: driver.interfaces.dnf.actions
-revision: 9
+revision: 10
 type: api
-title: 客户端动作与参数
-summary: 游戏服务端回归测试中的客户端动作、JSON 参数和结果核对。
+title: DNF 业务契约与调用
+summary: DNF 业务契约的实例发现、参数校验、调用与结果核对。
 aliases:
-- 客户端动作参数
-- select_character
-- equip_inventory_item
-- press_binding_chord
-- return_to_town
-- kind
-- close
-- set_panel_open
-- click
-- set_text
-- select_entry
-- select_entry_text
-- set_entry_selected
-- select_tree_entry
-- set_tree_entry_expanded
-- set_checked
-- set_value
-- move
-- stop_move
-- stop_action
-- cast
-- cast_skill
-- use_item_shortcut
-- unequip_weapon
-- wear_inventory_item
-- abandon_dungeon
-- confirm_abandon_dungeon
-- select_clear_card
-- retry_dungeon
-- return_to_dungeon_selection
-- select_dungeon
-- enter_selected_dungeon
-- key
-- press_key
-- press_binding
-- return_to_character_selection
-- set_hud_window_open
-- close_xui_window
-- select_channel_tab
-- select_channel_row
-- confirm_channel_switch
+- DNF 业务契约
+- dnf.contracts
+- dnf.query
+- biz capabilities
 scope:
   domains:
   - driver
@@ -69,17 +32,17 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/接口参考/客户端动作与参数.md
-    content_hash: 335f03b995c2d244a6c4be349f44a620e3231b2aeafa9657dda45c050ff94a4c
+    content_hash: 4f7555870da6fe683caa2cef7bcf5525a28a2e2829e8362f0074066fdc951ef2
     type: documentation
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
-    path: crates/driver-dnf/src/model.rs
-    content_hash: f61b4b8d59aec9d6a4978e2c03058ad54b352e9b758277cb41dc7cc69b7806fa
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
+    path: crates/driver-dnf-core/src/registry.rs
+    content_hash: d631b98142e86cee14ca2042f3b268211a00e0673223eb7e4d99e283152e9baa
     type: source
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
-    path: crates/driver-mock/src/lib.rs
-    content_hash: db09bf8bf3d5afe8bf20503cd92329ca15cade1330575f81ceeaff19fb343bad
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
+    path: crates/game-driverctl/src/biz/mod.rs
+    content_hash: 4e5ccc1d42f9870e0fa09f7e01ec319acd596d259e3ca87caac6f4b1e6615fcb
     type: source

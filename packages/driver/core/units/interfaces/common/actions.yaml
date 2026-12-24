@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.interfaces.common.actions
-revision: 9
+revision: 10
 type: api
 title: 动作提交、幂等、停止与独立验收
 summary: 动作方法、幂等、取消、替换与独立结果观察。
@@ -32,17 +32,17 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/接口参考/公共/动作提交与停止.md
-    content_hash: a8a839809258620b7784cbd648a231ca85cd1d6ca1833e4a1d08a38c03678f0f
+    content_hash: be39c5cc5e7ecaf4116b05ab8958c0a8a4d482cf151ac4b83350f7c79f2d1374
     type: documentation
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/automation-runtime/src/lib.rs
-    content_hash: 38c003353224a1114c7ebda3a0b1be53fcee457c628f84663adbbc0a5c81bd91
+    content_hash: b97e58d989ecb9ca3e37e20d3cc23df60dbf779295daaa0ac37d4b1b8243f064
     type: source
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/game-driverctl/src/session.rs
-    content_hash: d10f6a8d8cf86f71fa2aecc49c0ef1609c4181a5b42a1729b53508e2bb3baa51
+    content_hash: 7cee47917d51b5fedfc3b672473f8cb39960d47efc487d505da534bf2f4d1422
     type: source

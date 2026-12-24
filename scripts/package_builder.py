@@ -19,6 +19,7 @@ SCHEMA = AssetLoader(ROOT / "contracts/schemas/v1.schema.json")
 PACKAGES = {"dnf": ("games/dnf", "game.dnf"), "signal-garden": ("games/signal-garden", "game.signal_garden"),
             "driver": ("driver/core", "driver.core"), "framework": ("framework/core", "framework.core")}
 FOLDERS = {"游戏服务端": "dnf", "Signal Garden": "signal-garden", "Driver": "driver", "Framework": "framework"}
+SIGNAL_GARDEN_VERSION = "2.0.0"
 
 
 def reference(kind, path, data):
@@ -57,7 +58,7 @@ def article(path, folder, reviewed):
             directory = path.relative_to(ROOT / "knowledge" / folder).parts[0]
             if directory != "公共" and fields["versions"] != [directory]:
                 raise ValueError(f"Version directory disagrees with scope: {key}")
-        if game == "signal_garden" and fields["versions"] != ["1.0.0"]:
+        if game == "signal_garden" and fields["versions"] != [SIGNAL_GARDEN_VERSION]:
             raise ValueError(f"Unknown game version: {key}")
     summary = fields.get("summary") or next((s.strip()[:200] for s in body.splitlines()
                                               if s.strip() and not s.startswith("#")), "")
@@ -170,7 +171,7 @@ def assemble(generated, imports, *, check=False, preview=False):
         else:
             dnf = group == "dnf"
             compatible = (dict(game_ids=["dnf"], game_versions=sorted(DNF_VERSIONS)) if dnf else
-                          dict(game_ids=["signal_garden"], game_versions=["1.0.0"],
+                          dict(game_ids=["signal_garden"], game_versions=[SIGNAL_GARDEN_VERSION],
                                driver_ids=["signal_garden"], backend_ids=["loopback-tcp"]))
             info = dict(id=identity, kind="game", name="游戏服务端领域与客户端验证知识" if dnf else "Signal Garden 原创游戏规则",
                         version="1.0.0")

@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.interfaces.common.events
-revision: 9
+revision: 10
 type: api
 title: 事件订阅、有限等待与恢复
 summary: 事件筛选、游标回放、顺序等待和中断处理。
@@ -34,17 +34,17 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/接口参考/公共/事件订阅与等待.md
     content_hash: ce8fd549d4b5c698573f037425c4176bf5d22652f4b9ca21a176580c2d31ddd0
     type: documentation
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/automation-runtime/src/lib.rs
-    content_hash: 38c003353224a1114c7ebda3a0b1be53fcee457c628f84663adbbc0a5c81bd91
+    content_hash: b97e58d989ecb9ca3e37e20d3cc23df60dbf779295daaa0ac37d4b1b8243f064
     type: source
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/game-driverctl/src/session.rs
-    content_hash: d10f6a8d8cf86f71fa2aecc49c0ef1609c4181a5b42a1729b53508e2bb3baa51
+    content_hash: 7cee47917d51b5fedfc3b672473f8cb39960d47efc487d505da534bf2f4d1422
     type: source

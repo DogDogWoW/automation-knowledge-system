@@ -3,7 +3,7 @@ package:
   id: framework.core
   name: 游戏自动化框架技术知识
   kind: framework
-  version: 0.1.2
+  version: 0.2.0
 contents:
 - path: units/observation-authority.yaml
   knowledge_ids:
@@ -18,4 +18,4 @@ dependencies:
   packages: []
 source:
   repository: game-automation-framework
-  commit: 913ff840e80373a57c113a91745e3cdd467e3b67
+  commit: 28595e4034c34915ab7835631888b29a5f8cfee0

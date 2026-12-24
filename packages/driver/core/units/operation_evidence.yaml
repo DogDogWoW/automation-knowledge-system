@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.debugging.operation_evidence
-revision: 10
+revision: 11
 type: debugging
 title: Driver 操作证据
 scope:
@@ -30,14 +30,14 @@ governance:
   confidence: verified
   source_refs:
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/接口参考/驱动协议.md
-    content_hash: 2169dfbc97857b263ef0675d8fb34ff1e8284417f6c313d18c71e6e7613cc967
+    content_hash: f3ba2eea411605935ba1a328ed7fd9f8b200b29881caab58b3b1ed5df8723254
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: scripts/export_operation_evidence.py
     content_hash: 57a3f5ab3b347a24b4d4be02992e14f0f4a3a3afcc3e37c6f682d3926ec1d5db
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/automation-runtime/src/lib.rs
-    content_hash: 38c003353224a1114c7ebda3a0b1be53fcee457c628f84663adbbc0a5c81bd91
+    content_hash: b97e58d989ecb9ca3e37e20d3cc23df60dbf779295daaa0ac37d4b1b8243f064

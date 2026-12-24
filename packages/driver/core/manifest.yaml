@@ -3,10 +3,10 @@ package:
   id: driver.core
   name: Game Client Driver
   kind: driver
-  version: 1.3.2
+  version: 1.4.0
 source:
   repository: game-client-driver
-  commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+  commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
 compatibility:
   protocol_versions:
   - '>=1.2.0 <1.3.0'
@@ -46,6 +46,51 @@ contents:
 - path: units/interfaces/dnf/actions.yaml
   knowledge_ids:
   - driver.interfaces.dnf.actions
+- path: units/interfaces/dnf/character.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.character
+- path: units/interfaces/dnf/combat.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.combat
+- path: units/interfaces/dnf/dungeon.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.dungeon
+- path: units/interfaces/dnf/equipment.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.equipment
+- path: units/interfaces/dnf/input.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.input
+- path: units/interfaces/dnf/inventory.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.inventory
+- path: units/interfaces/dnf/loot.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.loot
+- path: units/interfaces/dnf/npc.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.npc
+- path: units/interfaces/dnf/quest.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.quest
+- path: units/interfaces/dnf/settlement.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.settlement
+- path: units/interfaces/dnf/skill.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.skill
+- path: units/interfaces/dnf/town.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.town
+- path: units/interfaces/dnf/training.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.training
+- path: units/interfaces/dnf/ui.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.ui
+- path: units/interfaces/dnf/warehouse.yaml
+  knowledge_ids:
+  - driver.interfaces.dnf.warehouse
 - path: units/interfaces/s9a5/client.yaml
   knowledge_ids:
   - driver.interfaces.s9a5.client

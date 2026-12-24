@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: framework.planner.observation_authority
-revision: 4
+revision: 5
 type: architecture
 title: 规划、当前观测与独立读回
 scope:
@@ -33,9 +33,9 @@ governance:
   confidence: verified
   source_refs:
   - repository: game-automation-framework
-    commit: 913ff840e80373a57c113a91745e3cdd467e3b67
+    commit: 28595e4034c34915ab7835631888b29a5f8cfee0
     path: docs/使用指南/知识服务接入.md
-    content_hash: 5c82e81e632ccfd10d216a9cc532537916b524091f612960db5ceb3298d430ac
+    content_hash: 0e26ea3dd27d412a91a2a29d41da71503a7b04cb2ccd29670ac93f5e89f07111
 aliases:
 - 当前事实
 - 证据权威

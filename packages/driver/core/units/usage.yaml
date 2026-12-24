@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.protocol.usage
-revision: 11
+revision: 12
 type: protocol
 title: Driver CLI 使用
 scope:
@@ -30,10 +30,10 @@ governance:
   confidence: verified
   source_refs:
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/接口参考/驱动协议.md
-    content_hash: 2169dfbc97857b263ef0675d8fb34ff1e8284417f6c313d18c71e6e7613cc967
+    content_hash: f3ba2eea411605935ba1a328ed7fd9f8b200b29881caab58b3b1ed5df8723254
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/使用指南/命令行工具.md
-    content_hash: 87d33792c6beb92d81847ab4aad2fb246343bdfd3030b4bcd8ec093989721c4d
+    content_hash: 13a7aa46bcf0b61259744b020ce9acc97e0dd5fde7e87a69a2136e29d0e2c478

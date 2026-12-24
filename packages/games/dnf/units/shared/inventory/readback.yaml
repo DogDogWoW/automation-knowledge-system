@@ -1,0 +1,45 @@
+schema_version: '1.0'
+id: dnf.inventory.readback
+revision: 1
+type: workflow
+title: 雾神城镇背包数据读取与核验
+scope:
+  domains:
+  - game
+  game_ids:
+  - dnf
+  game_versions:
+  - S9A5
+summary: 在雾神城镇核对当前角色，按实例公开的能力读取背包栏位或穿戴容器，并保留未加载与未知状态。
+content:
+  format: markdown
+  path: content/shared/inventory/readback.md
+relations:
+  depends_on:
+  - dnf.domain
+activation:
+  triggers:
+  - inventory.readback
+  default_projection: operational
+  projections:
+  - summary
+  - operational
+  - detailed
+  - source
+governance:
+  status: verified
+  confidence: supported
+  source_refs:
+  - type: package
+    path: content/shared/inventory/readback.md
+    content_hash: 11514822d16928b75b686b56f91df537cbc626f464e3870b4bd641da038893c5
+  - type: file
+    path: docs/dnf/workflows.json
+    content_hash: 822652308b161b946a3c372947f726c57b26799a209c224919ac8131cf9b9052
+aliases:
+- 背包数据读取
+- 雾神背包栏位
+- 背包独立读回
+- panel.read
+- panels.read
+- inventory.wearable_slots

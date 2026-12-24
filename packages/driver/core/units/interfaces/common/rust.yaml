@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.interfaces.common.rust
-revision: 9
+revision: 10
 type: api
 title: Rust DriverV1 适配与运行时公开入口
 summary: DriverV1 适配器及传输运行时公开函数。
@@ -29,17 +29,17 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/接口参考/公共/驱动接口.md
-    content_hash: 098a78844c52acab78145be664a26118105c428ced17e45169516b48d8f176dd
+    content_hash: aff1344d0af5a56a566b6665e328d7255260ece9add870f9d650e74a42391c68
     type: documentation
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/driver-api/src/lib.rs
-    content_hash: 971d430356a90d14045c3a4c83a913d14bafbca4fb166423338e7f4a612567c1
+    content_hash: 3b7b5e647307f31057a8b56bd02a33d98533c741ccf197ec0023fe54c2f3c7e7
     type: source
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/automation-runtime/src/lib.rs
-    content_hash: 38c003353224a1114c7ebda3a0b1be53fcee457c628f84663adbbc0a5c81bd91
+    content_hash: b97e58d989ecb9ca3e37e20d3cc23df60dbf779295daaa0ac37d4b1b8243f064
     type: source

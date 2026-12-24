@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: dnf.s9a5.quests
-revision: 2
+revision: 4
 type: workflow
 title: 雾神版本 主线任务书、NPC 对话、接取与交付
 scope:
@@ -35,12 +35,12 @@ governance:
     content_hash: 0890c6b290fe7408c1a2a8d314bc70c4da6de9852d33e7a3125b54a9f4a6451e
   - type: file
     path: docs/dnf/workflows.json
-    content_hash: 277c599e023b4d1a76757fa50d2117950c208a8e9de0036e11ac941aece8b422
+    content_hash: 822652308b161b946a3c372947f726c57b26799a209c224919ac8131cf9b9052
 aliases:
 - 雾神版本 主线任务
 - 接取任务
 - 交付任务
 - NPC 任务菜单
-- s9a5.quest_book
+- quest.book
 - s9a5.quest_click
 - 任务书

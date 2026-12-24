@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.interfaces.testing.signal_garden
-revision: 9
+revision: 10
 type: api
 title: Signal Garden 本机 TCP Driver
 summary: 本机 TCP 连接、独立状态与开关灯动作。
@@ -29,17 +29,17 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/接口参考/信号花园.md
     content_hash: 85926d4f5c4c34dab4c834b15a12dd97795b7f5bb9a63abc2d0c6f050219430e
     type: documentation
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/driver-signal-garden/src/main.rs
     content_hash: 0a894186b680404fb04821732e9fa390f171f3f63ed3f4a247b2800a57b8f28d
     type: source
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/使用指南/信号花园.md
-    content_hash: fab921d11d58b961b8957d76a45f8444e52a2dabddf4216298ae9ca8827a475d
+    content_hash: 78cfb035bc8ea4aa169033b8ac6f85a68fb33c318fd2c1d642d110d9a60886e1
     type: documentation

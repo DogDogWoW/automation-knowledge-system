@@ -35,6 +35,30 @@ def test_s9a5_workflows_are_searchable_activatable_and_version_scoped(tmp_path):
         assert not engine.search({"query": "副本", "scope": dict(scope, game_version=version)})["items"]
 
 
+def test_inventory_window_and_data_have_separate_evidence(tmp_path):
+    root = Path(__file__).resolve().parents[1] / "packages"
+    engine = KnowledgeEngine(tmp_path / "index.sqlite3", root)
+    engine.rebuild([root / "games/dnf"])
+    scope = {"game_id": "dnf", "game_version": "S9A5"}
+    request = {"schema_version": "1.0", "scope": scope, "mode": "automatic", "token_budget": 2000}
+    cases = {
+        "verification.strategy": ("动作证据策略", "客户端回执核验", "独立观察策略", "dnf.contracts"),
+        "inventory.workflow": ("背包开关", "开关背包后读回", "混版背包", "ui.panel_state", "ui.set_panel_open"),
+        "inventory.readback": ("背包数据读取", "雾神背包栏位", "背包独立读回", "panel.read", "panels.read",
+                               "inventory.wearable_slots"),
+    }
+    for trigger, aliases in cases.items():
+        key = "dnf." + trigger
+        for alias in aliases:
+            items = engine.search({"query": alias, "scope": scope})["items"]
+            assert items[0]["knowledge_id"] == key, alias
+        plan = engine.plan(dict(request, skill_ids=[trigger]))
+        assert not plan["blocked"]
+        assert {v["knowledge_id"] for v in plan["items"] if v["decision"] == "activated"} == {"dnf.domain", key}
+        for other in (dict(scope, game_id="signal_garden"), dict(scope, game_version="fixture-other")):
+            assert engine.plan(dict(request, scope=other, mandatory_ids=[key]))["blocked"]
+
+
 def test_build_is_used_for_matching_only(tmp_path):
     from automation_knowledge_system import BUILDS
     from automation_knowledge_system.acquisition import discover

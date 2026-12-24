@@ -13,7 +13,7 @@
         "signal_garden"
       ],
       "game_versions": [
-        "1.0.0"
+        "2.0.0"
       ],
       "driver_ids": [
         "signal_garden"
@@ -96,7 +96,7 @@
       "雾神版本 创建角色",
       "雾神版本 静默启动",
       "新角色教程",
-      "s9a5.character_create",
+      "s9a5.create_archer",
       "s9a5.enter_tutorial",
       "选角进城"
     ]
@@ -151,7 +151,7 @@
       "龙人之塔超时",
       "清怪超时",
       "I84",
-      "s9a5.dungeon_result"
+      "settlement.stage"
     ]
   },
   "dnf/units/S9A5/dungeons/room-actions.yaml": {
@@ -203,9 +203,9 @@
       "直接切房",
       "定额伤害",
       "s9a5.clear_room",
-      "s9a5.damage_monsters",
+      "s9a5.damage",
       "s9a5.move_room",
-      "s9a5.room_operation"
+      "action.status"
     ]
   },
   "dnf/units/S9A5/inventory/equipment-growth.yaml": {
@@ -416,7 +416,7 @@
       "接取任务",
       "交付任务",
       "NPC 任务菜单",
-      "s9a5.quest_book",
+      "quest.book",
       "s9a5.quest_click",
       "任务书"
     ]
@@ -585,7 +585,7 @@
         "S9A5"
       ]
     },
-    "summary": "组合使用已协商动作和新鲜观测，区分接纳、原生投递和独立确认结果。",
+    "summary": "按实例实际绑定选择动作与读回，分别核对接纳、投递和独立观察到的业务结果。",
     "content": {
       "format": "markdown",
       "path": "content/shared/automation/verification-strategy.md"
@@ -614,7 +614,8 @@
     "aliases": [
       "动作证据策略",
       "客户端回执核验",
-      "独立观察策略"
+      "独立观察策略",
+      "dnf.contracts"
     ]
   },
   "dnf/units/shared/inventory/workflow.yaml": {
@@ -634,7 +635,7 @@
         "S9A5"
       ]
     },
-    "summary": "两版共用开关背包的工作流，分别使用匹配 Driver 的独立查询确认结果。",
+    "summary": "雾神当前未绑定背包窗口开关。仅在实例同时支持开关和窗口状态查询时操作，并独立核对同一角色的窗口状态。",
     "content": {
       "format": "markdown",
       "path": "content/shared/inventory/workflow.md"
@@ -663,7 +664,62 @@
     "aliases": [
       "背包开关",
       "开关背包后读回",
-      "混版背包"
+      "混版背包",
+      "背包窗口开关",
+      "ui.set_panel_open",
+      "ui.panel_state"
+    ]
+  },
+  "dnf/units/shared/inventory/readback.yaml": {
+    "schema_version": "1.0",
+    "id": "dnf.inventory.readback",
+    "revision": 1,
+    "type": "workflow",
+    "title": "雾神城镇背包数据读取与核验",
+    "scope": {
+      "domains": [
+        "game"
+      ],
+      "game_ids": [
+        "dnf"
+      ],
+      "game_versions": [
+        "S9A5"
+      ]
+    },
+    "summary": "在雾神城镇核对当前角色，按实例公开的能力读取背包栏位或穿戴容器，并保留未加载与未知状态。",
+    "content": {
+      "format": "markdown",
+      "path": "content/shared/inventory/readback.md"
+    },
+    "relations": {
+      "depends_on": [
+        "dnf.domain"
+      ]
+    },
+    "activation": {
+      "triggers": [
+        "inventory.readback"
+      ],
+      "default_projection": "operational",
+      "projections": [
+        "summary",
+        "operational",
+        "detailed",
+        "source"
+      ]
+    },
+    "governance": {
+      "status": "verified",
+      "confidence": "supported"
+    },
+    "aliases": [
+      "背包数据读取",
+      "雾神背包栏位",
+      "背包独立读回",
+      "panel.read",
+      "panels.read",
+      "inventory.wearable_slots"
     ]
   }
 }

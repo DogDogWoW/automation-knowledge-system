@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: dnf.inventory.workflow
-revision: 3
+revision: 5
 type: workflow
 title: 城镇背包开关与独立核验
 scope:
@@ -10,7 +10,7 @@ scope:
   - dnf
   game_versions:
   - S9A5
-summary: 两版共用开关背包的工作流，分别使用匹配 Driver 的独立查询确认结果。
+summary: 雾神当前未绑定背包窗口开关。仅在实例同时支持开关和窗口状态查询时操作，并独立核对同一角色的窗口状态。
 content:
   format: markdown
   path: content/shared/inventory/workflow.md
@@ -32,11 +32,14 @@ governance:
   source_refs:
   - type: package
     path: content/shared/inventory/workflow.md
-    content_hash: b82a68735dddd61217050649ee998ffde8ff82f9cdcabd4e270509a32c68b69c
+    content_hash: 147276c7c936199367bdf97e92967071f672881b68888fdb10704f20c85bae31
   - type: file
     path: docs/dnf/workflows.json
-    content_hash: 277c599e023b4d1a76757fa50d2117950c208a8e9de0036e11ac941aece8b422
+    content_hash: 822652308b161b946a3c372947f726c57b26799a209c224919ac8131cf9b9052
 aliases:
 - 背包开关
 - 开关背包后读回
 - 混版背包
+- 背包窗口开关
+- ui.set_panel_open
+- ui.panel_state

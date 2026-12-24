@@ -1,6 +1,6 @@
 schema_version: '1.0'
 id: driver.interfaces.common.reads
-revision: 9
+revision: 10
 type: api
 title: 状态、控件与面板查询
 summary: 状态、控件、面板的查询、分页、投影和等待。
@@ -42,22 +42,22 @@ governance:
   confidence: supported
   source_refs:
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/接口参考/公共/状态与控件查询.md
     content_hash: 9b9379b8153c0edf4c0b08aa663e0e4e92f0434fa88f0fbb31b937d6b40b7346
     type: documentation
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/driver-api/src/lib.rs
-    content_hash: 971d430356a90d14045c3a4c83a913d14bafbca4fb166423338e7f4a612567c1
+    content_hash: 3b7b5e647307f31057a8b56bd02a33d98533c741ccf197ec0023fe54c2f3c7e7
     type: source
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: crates/automation-runtime/src/lib.rs
-    content_hash: 38c003353224a1114c7ebda3a0b1be53fcee457c628f84663adbbc0a5c81bd91
+    content_hash: b97e58d989ecb9ca3e37e20d3cc23df60dbf779295daaa0ac37d4b1b8243f064
     type: source
   - repository: game-client-driver
-    commit: 54e1d46654bc94734fde8385d4945967bba6c55b
+    commit: d8ab9cf57a19a8c3488f2e6a21eab5eed2bcf4ae
     path: docs/使用指南/命令行工具.md
-    content_hash: 87d33792c6beb92d81847ab4aad2fb246343bdfd3030b4bcd8ec093989721c4d
+    content_hash: 13a7aa46bcf0b61259744b020ce9acc97e0dd5fde7e87a69a2136e29d0e2c478
     type: documentation
